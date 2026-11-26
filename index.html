@@ -2,891 +2,125 @@
 <html lang="en" dir="ltr" data-theme="dark" data-site="portfolio">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <!-- Single Site Configuration Block -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>
-    window.SITE_CONFIG = {
-      HUB_URL: "https://esam-haraz.github.io/hub/",
-      DESKTOP_TOOLS_URL: "https://esam-haraz.github.io/Desktop-Tools/",
-      AUTODEPLOY_URL: "https://esam-haraz.github.io/Desktop-Tools/assets/projects/autodeploy/",
-      DATA_URL: "https://esam-haraz.github.io/Data-Analysis/",
-      PORTFOLIO_URL: "https://esam-haraz.github.io/portfolio/",
-      CV_URL: "https://drive.google.com/file/d/1RmhGB0Nvr3bI8VKO4Y__9YSiyUP0d5Ad/view?usp=drive_link",
-      EMAIL: "esamv20@gmail.com",
-      LINKEDIN: "https://www.linkedin.com/in/esam-haraz-459925402",
-      GITHUB: "https://github.com/Esam-Haraz"
-    };
-
-    /* Apply saved theme and language preferences before first paint */
-    (function () {
-      try {
-        var savedTheme = localStorage.getItem("esam_ds_theme_v1");
-        if (savedTheme === "light" || savedTheme === "dark") {
-          document.documentElement.setAttribute("data-theme", savedTheme);
-        }
-        var savedLang = localStorage.getItem("esam_portfolio_lang");
-        if (savedLang === "ar" || savedLang === "en") {
-          document.documentElement.lang = savedLang;
-          document.documentElement.dir = savedLang === "ar" ? "rtl" : "ltr";
-        }
-      } catch (_) {}
-    })();
+    window.SITE_CONFIG={HUB_URL:"https://esam-haraz.github.io/hub/",DESKTOP_TOOLS_URL:"https://esam-haraz.github.io/Desktop-Tools/",AUTODEPLOY_URL:"https://esam-haraz.github.io/Desktop-Tools/assets/projects/autodeploy/",DATA_URL:"https://esam-haraz.github.io/Data-Analysis/",PORTFOLIO_URL:"https://esam-haraz.github.io/portfolio/",CV_URL:"https://drive.google.com/file/d/1RmhGB0Nvr3bI8VKO4Y__9YSiyUP0d5Ad/view?usp=drive_link",EMAIL:"esamv20@gmail.com",LINKEDIN:"https://www.linkedin.com/in/esam-haraz-459925402",GITHUB:"https://github.com/Esam-Haraz"};
+    try{var t=localStorage.getItem("esam_ds_theme_v1"),l=localStorage.getItem("esam_ds_lang_v1")||localStorage.getItem("esam_portfolio_lang");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;if(l==="ar"||l==="en"){document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";}}catch(e){}
   </script>
-
-  <!-- Primary SEO, Canonical & Open Graph Metadata -->
-  <title>Esam Haraz | Data Analyst Portfolio</title>
-  <meta name="description" content="Bilingual Data Analyst Portfolio of Esam Haraz. End-to-end analytics case studies in SQL (PostgreSQL), Power BI (DAX), Microsoft Excel, and Python.">
+  <title>Esam Haraz — Data Analyst &amp; Builder</title>
+  <meta name="description" content="Esam Haraz's selected work: SQL, Power BI and Excel case studies, plus Windows desktop automation. Explore real dashboards, project evidence, and a bilingual profile.">
   <meta name="author" content="Esam Haraz">
+  <meta name="theme-color" content="#1A1116">
   <link rel="canonical" href="https://esam-haraz.github.io/portfolio/">
-
-  <!-- Open Graph / Social Sharing Metadata -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="ar_EG">
-  <meta property="og:title" content="Esam Haraz | Data Analyst Portfolio">
-  <meta property="og:description" content="Explore end-to-end data analytics case studies uncovering 3x overtime attrition, $817.86K retail revenue drivers, and supply chain delay patterns using SQL, Power BI, and Excel.">
+  <meta property="og:title" content="Esam Haraz — Data Analyst &amp; Builder">
+  <meta property="og:description" content="Clearer data. Less repetitive work. Explore three analytics case studies and two Windows desktop tools.">
   <meta property="og:url" content="https://esam-haraz.github.io/portfolio/">
   <meta property="og:image" content="https://esam-haraz.github.io/portfolio/assets/og-cover.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Esam Haraz | Data Analyst Portfolio">
-  <meta name="twitter:description" content="End-to-end data analytics projects in SQL (PostgreSQL), Power BI (DAX), and Excel.">
+  <meta name="twitter:title" content="Esam Haraz — Data Analyst &amp; Builder">
+  <meta name="twitter:description" content="SQL, Power BI, Excel and Windows automation. Selected work, with the evidence behind it.">
   <meta name="twitter:image" content="https://esam-haraz.github.io/portfolio/assets/og-cover.png">
-
-  <!-- Structured Data (JSON-LD Person) -->
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Esam Haraz",
-      "jobTitle": "Data Analyst",
-      "url": "https://esam-haraz.github.io/portfolio/",
-      "email": "mailto:esamv20@gmail.com",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Damietta",
-        "addressCountry": "Egypt"
-      },
-      "alumniOf": {
-        "@type": "CollegeOrUniversity",
-        "name": "Damietta University"
-      },
-      "sameAs": [
-        "https://www.linkedin.com/in/esam-haraz-459925402",
-        "https://github.com/Esam-Haraz"
-      ]
-    }
-  </script>
-
-  <!-- Inline Vector Favicon (Portfolio Lavender #BE9CF2) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='14' fill='%230A0A10' stroke='%23BE9CF2' stroke-width='3'/%3E%3Crect x='16' y='34' width='8' height='16' rx='4' fill='%23BE9CF2'/%3E%3Crect x='28' y='24' width='8' height='26' rx='4' fill='%23BE9CF2'/%3E%3Crect x='40' y='15' width='8' height='35' rx='4' fill='%23BE9CF2'/%3E%3C/svg%3E">
-
-  <!-- Google Fonts (Design System v1.1 Stack) -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Esam Haraz","jobTitle":"Data Analyst","url":"https://esam-haraz.github.io/portfolio/","email":"mailto:esamv20@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Damietta","addressCountry":"Egypt"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Damietta University"},"sameAs":["https://www.linkedin.com/in/esam-haraz-459925402","https://github.com/Esam-Haraz"]}</script>
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=DM+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <!-- Shared Design System v1.1 + Portfolio Extensions -->
-  <link rel="stylesheet" href="./assets/ds.css">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./assets/portfolio.css">
-
-  <!-- Scripts -->
+  <link rel="stylesheet" href="./assets/project-fan.css">
   <script src="./assets/portfolio-i18n.js" defer></script>
   <script src="./assets/portfolio.js" defer></script>
+  <script src="./assets/project-fan.js" defer></script>
 </head>
 <body>
-  <a href="#main-content" class="ds-skip-link">Skip to main content</a>
-
-  <!-- Circular Language Transition Curtain -->
-  <div class="ds-curtain" id="ds-curtain" aria-hidden="true">
-    <div class="ds-curtain-layer ds-curtain-outer" id="ds-curtain-outer"></div>
-    <div class="ds-curtain-layer ds-curtain-inner" id="ds-curtain-inner">
-      <span class="ds-curtain-sub" id="ds-curtain-sub">SWITCHING TO ENGLISH</span>
-      <span class="ds-curtain-label" id="ds-curtain-label">ESAM HARAZ</span>
-    </div>
+  <a class="pf-skip" href="#main-content" data-copy="skip">Skip to content</a>
+  <div class="pf-ribbons" aria-hidden="true">
+    <svg viewBox="0 0 1440 1000" preserveAspectRatio="xMidYMid slice" fill="none">
+      <defs><linearGradient id="ribbon-ink" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#D98DA2"/><stop offset="1" stop-color="#AC6D84"/></linearGradient></defs>
+      <g class="pf-ribbon-a" stroke="url(#ribbon-ink)">
+        <path d="M-210 680C160 690 90 150 550 160s450 600 970 460" stroke-width="1.4"/>
+        <path d="M-210 699C170 711 103 175 553 184s452 595 970 460"/>
+        <path d="M-210 718C180 732 116 200 556 208s454 590 970 460" stroke-width=".7"/>
+        <path d="M-210 737C190 753 129 225 559 232s456 585 970 460" stroke-width=".5"/>
+        <path d="M-210 756C200 774 142 250 562 256s458 580 970 460" stroke-width=".4"/>
+      </g>
+      <g class="pf-ribbon-b" stroke="url(#ribbon-ink)">
+        <path d="M-90 70C310 310 420 1100 900 790s130-570 640-560" stroke-width="1.1"/>
+        <path d="M-90 92C300 332 432 1112 914 811s129-568 640-560" stroke-width=".8"/>
+        <path d="M-90 114C290 354 444 1124 928 832s128-566 640-560" stroke-width=".5"/>
+      </g>
+    </svg>
   </div>
-
-  <!-- Accessible Fullscreen Lightbox Modal -->
-  <div class="ds-lightbox" id="pf-lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="pf-lightbox-title">
-    <div class="ds-lightbox-dialog">
-      <div class="ds-lightbox-bar">
-        <span class="ds-lightbox-title" id="pf-lightbox-title">Dashboard Preview</span>
-        <button type="button" class="ds-icon-btn" id="pf-lightbox-close" aria-label="Close fullscreen preview">ESC</button>
-      </div>
-      <div class="ds-lightbox-body">
-        <img id="pf-lightbox-img" src="" alt="Fullscreen dashboard preview">
-      </div>
-    </div>
-  </div>
-
-  <!-- ========================================================================
-       UNIFIED FIXED GLASS HEADER
-       ======================================================================== -->
-  <header class="pf-header" id="pf-header">
-    <a href="#hero" class="pf-brand" aria-label="Esam Haraz Home">
-      <span class="pf-monogram" aria-hidden="true">EH</span>
-      <span class="pf-brand-text" data-pf-text="name">Esam Haraz</span>
-    </a>
-
-    <!-- Desktop Ecosystem Mini Node-Graph -->
-    <nav class="ds-mini-graph" aria-label="Sites network navigation">
-      <a href="https://esam-haraz.github.io/hub/" data-cfg-href="HUB_URL" class="ds-mini-node">
-        <span class="ds-mini-dot" aria-hidden="true"></span>
-        <span data-site-label="hub">Services Hub</span>
-      </a>
-      <span class="ds-mini-edge" aria-hidden="true"></span>
-      <a href="https://esam-haraz.github.io/Desktop-Tools/" data-cfg-href="DESKTOP_TOOLS_URL" class="ds-mini-node">
-        <span class="ds-mini-dot" aria-hidden="true"></span>
-        <span data-site-label="desktop-tools">Desktop Tools</span>
-      </a>
-      <span class="ds-mini-edge" aria-hidden="true"></span>
-      <a href="https://esam-haraz.github.io/Data-Analysis/" data-cfg-href="DATA_URL" class="ds-mini-node">
-        <span class="ds-mini-dot" aria-hidden="true"></span>
-        <span data-site-label="data">Data Analysis</span>
-      </a>
-      <span class="ds-mini-edge" aria-hidden="true"></span>
-      <a href="./" class="ds-mini-node is-current" aria-current="page">
-        <span class="ds-mini-dot" aria-hidden="true"></span>
-        <span data-site-label="portfolio">Portfolio</span>
-      </a>
+  <div class="pf-progress" aria-hidden="true"><span></span></div>
+  <header class="ds-header pf-header">
+    <a href="#hero" class="pf-brand" aria-label="Esam Haraz — Home" data-copy-aria="homeAria"><span class="pf-monogram" aria-hidden="true">eh.</span><span data-copy="name">Esam Haraz</span></a>
+    <nav id="ds-mini-graph" aria-label="Sites network" data-copy-aria="network">
+      <a class="ds-mini-node" data-cfg-href="HUB_URL" href="https://esam-haraz.github.io/hub/"><span data-copy="siteHub">Services Hub</span></a>
+      <a class="ds-mini-node" data-cfg-href="DESKTOP_TOOLS_URL" href="https://esam-haraz.github.io/Desktop-Tools/"><span data-copy="siteTools">Desktop Tools</span></a>
+      <a class="ds-mini-node" data-cfg-href="DATA_URL" href="https://esam-haraz.github.io/Data-Analysis/"><span data-copy="siteData">Data Analysis</span></a>
+      <a class="ds-mini-node" href="./" aria-current="page"><span data-copy="sitePortfolio">Portfolio</span></a>
     </nav>
-
-    <!-- Header Controls -->
-    <div class="pf-header-actions">
-      <div class="pf-header-desktop-controls">
-        <button type="button" class="ds-icon-btn" data-pf-lang-toggle aria-label="التبديل إلى اللغة العربية">
-          عربي
-        </button>
-        <button type="button" class="ds-icon-btn" data-pf-theme-toggle aria-pressed="true" aria-label="Switch to light mode">
-          <span data-theme-label>Light</span>
-        </button>
-      </div>
-
-      <a href="https://drive.google.com/file/d/1RmhGB0Nvr3bI8VKO4Y__9YSiyUP0d5Ad/view?usp=drive_link"
-         data-cfg-href="CV_URL"
-         target="_blank"
-         rel="noopener noreferrer"
-         class="ds-btn ds-btn-primary pf-cv-btn"
-         data-pf-text="ctaCv">
-        Download CV (PDF) ↗
-      </a>
-
-      <button type="button"
-              class="pf-menu-btn"
-              id="pf-menu-btn"
-              aria-expanded="false"
-              aria-controls="pf-mobile-drawer"
-              aria-label="Open navigation menu">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
-          <line x1="4" y1="7" x2="20" y2="7"></line>
-          <line x1="4" y1="12" x2="20" y2="12"></line>
-          <line x1="4" y1="17" x2="20" y2="17"></line>
-        </svg>
-      </button>
+    <div class="ds-header-controls pf-controls">
+      <button type="button" class="pf-icon" data-command aria-label="Search this portfolio" data-copy-aria="searchAria"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+      <button type="button" class="pf-icon" data-pf-lang-toggle aria-label="التبديل إلى العربية">عربي</button>
+      <button type="button" class="pf-icon pf-theme" data-pf-theme-toggle aria-label="Switch to light mode" aria-pressed="true"><svg class="pf-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="pf-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 14.1A8.5 8.5 0 0 1 9.9 3.6a8.6 8.6 0 1 0 10.5 10.5Z"/></svg></button>
     </div>
   </header>
-
-  <!-- Mobile Navigation Drawer -->
-  <div class="pf-mobile-drawer" id="pf-mobile-drawer" role="dialog" aria-label="Navigation menu">
-    <div>
-      <span class="pf-drawer-label">Ecosystem sites</span>
-      <div class="pf-drawer-links">
-        <a href="https://esam-haraz.github.io/hub/" data-cfg-href="HUB_URL" class="pf-drawer-link">
-          <span data-site-label="hub">Services Hub</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-        <a href="https://esam-haraz.github.io/Desktop-Tools/" data-cfg-href="DESKTOP_TOOLS_URL" class="pf-drawer-link">
-          <span data-site-label="desktop-tools">Desktop Tools</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-        <a href="https://esam-haraz.github.io/Data-Analysis/" data-cfg-href="DATA_URL" class="pf-drawer-link">
-          <span data-site-label="data">Data Analysis</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-        <a href="./" class="pf-drawer-link is-current" aria-current="page">
-          <span data-site-label="portfolio">Portfolio</span>
-          <span aria-hidden="true">●</span>
-        </a>
-      </div>
-    </div>
-
-    <div>
-      <span class="pf-drawer-label">Page sections</span>
-      <div class="pf-drawer-links">
-        <a href="#projects" class="pf-drawer-link" data-pf-text="nav.projects">Projects</a>
-        <a href="#skills" class="pf-drawer-link" data-pf-text="nav.skills">Tech Stack</a>
-        <a href="#beyond" class="pf-drawer-link" data-pf-text="nav.beyond">Beyond Analysis</a>
-        <a href="#contact" class="pf-drawer-link" data-pf-text="nav.contact">About &amp; Contact</a>
-      </div>
-    </div>
-
-    <div class="pf-drawer-controls">
-      <button type="button" class="ds-icon-btn" data-pf-lang-toggle aria-label="التبديل إلى اللغة العربية">
-        عربي
-      </button>
-      <button type="button" class="ds-icon-btn" data-pf-theme-toggle aria-pressed="true" aria-label="Switch to light mode">
-        <span data-theme-label>Light</span>
-      </button>
-    </div>
-  </div>
-
-  <!-- Thin Top Scroll Progress Bar -->
-  <div class="ds-top-progress" aria-hidden="true">
-    <div class="ds-top-progress-fill"></div>
-  </div>
-
-  <!-- ========================================================================
-       MAIN CONTENT
-       ======================================================================== -->
-  <main id="main-content" class="ds-container">
-
-    <!-- ======================================================================
-         01. HERO SECTION & NUMBERS-FIRST BAR CHART
-         ====================================================================== -->
-    <section class="pf-hero" id="hero" aria-labelledby="hero-headline">
-      <div class="pf-hero-top">
-        <div class="pf-hero-badges">
-          <span class="ds-chip ds-chip-accent" data-pf-text="role">Data Analyst</span>
-          <span class="pf-avail-pill">
-            <span class="pf-avail-dot" aria-hidden="true"></span>
-            <span data-pf-text="availability">Available Immediately • Egypt (On-Site / Hybrid) &amp; Remote</span>
-          </span>
+  <main id="main-content" class="pf-container">
+    <section id="hero" class="pf-hero" aria-labelledby="hero-title">
+      <div class="pf-edition"><span><span class="pf-status-dot" aria-hidden="true"></span><span data-copy="heroEyebrow">DATA ANALYST · BUILDER</span></span><span data-copy="edition">SELECTED WORK / 2026</span></div>
+      <div class="pf-hero-grid">
+        <div class="pf-intro">
+          <h1 id="hero-title" class="pf-name"><span data-copy="firstName">Esam</span><em data-copy="lastName">Haraz.</em></h1>
+          <p class="pf-manifesto" data-copy-html="manifesto">Clearer data.<br><em>Less repetitive work.</em></p>
+          <p class="pf-intro-copy" data-copy="intro">I turn business questions into clear analysis with SQL, Excel and Power BI — and build Windows tools for the work that should not be done twice.</p>
+          <div class="pf-actions"><a href="#projects" class="pf-btn pf-btn-primary" data-copy="explore">Explore the work <span aria-hidden="true">↘</span></a><a href="https://drive.google.com/file/d/1RmhGB0Nvr3bI8VKO4Y__9YSiyUP0d5Ad/view?usp=drive_link" data-cfg-href="CV_URL" target="_blank" rel="noopener noreferrer" class="pf-btn" data-copy="cv">Open résumé ↗</a></div>
+          <button type="button" class="pf-summary-link" data-overview><span class="pf-small-arrow" aria-hidden="true">↗</span><span data-copy="overviewAction">Hiring? Get the 60-second overview.</span></button>
         </div>
-
-        <h1 class="pf-hero-title pf-reveal-heading" id="hero-headline" data-pf-html="heroHeadline">
-          From a business question to a dashboard, <span class="highlight">three times over.</span>
-        </h1>
-
-        <p class="pf-hero-summary" data-pf-text="heroSubtitle">
-          Data Analyst specializing in building end-to-end analytics solutions using SQL (PostgreSQL), Microsoft Excel, and Power BI—from raw data cleaning and relational schema design to interactive executive dashboards, while expanding into Python data analysis (Pandas, Polars, NumPy).
-        </p>
-
-        <div class="pf-hero-cta">
-          <a href="#projects" class="ds-btn ds-btn-primary" data-pf-text="ctaProjects">Explore Case Studies ↓</a>
-          <a href="https://drive.google.com/file/d/1RmhGB0Nvr3bI8VKO4Y__9YSiyUP0d5Ad/view?usp=drive_link"
-             data-cfg-href="CV_URL"
-             target="_blank"
-             rel="noopener noreferrer"
-             class="ds-btn ds-btn-secondary"
-             data-pf-text="ctaCv">
-            Download CV (PDF) ↗
-          </a>
-          <a href="https://github.com/Esam-Haraz"
-             data-cfg-href="GITHUB"
-             target="_blank"
-             rel="noopener noreferrer"
-             class="ds-btn ds-btn-secondary">
-            GitHub ↗
-          </a>
+        <div class="pf-work-viewer" id="pf-viewer">
+          <div class="pf-viewer-header"><span class="pf-label" data-copy="viewerLabel">A CLOSER LOOK AT THE WORK</span><span class="pf-viewer-count" id="pf-viewer-count" dir="ltr">01 / 05</span></div>
+          <div class="pf-viewer-sheet"><div class="pf-viewer-corner" aria-hidden="true">↗</div><img id="pf-viewer-image" src="./assets/work/hr-powerbi.webp" width="1280" height="720" alt="IBM HR analytics Power BI dashboard" fetchpriority="high"><div class="pf-sheet-caption"><span id="pf-viewer-domain">HR ANALYTICS</span><span class="pf-sheet-star" aria-hidden="true">✳</span></div></div>
+          <div class="pf-viewer-caption"><div><span class="pf-label" data-copy="selectedProject">SELECTED PROJECT</span><h2 id="pf-viewer-title">People, behind the percentages.</h2></div><a class="pf-round" id="pf-viewer-link" href="#case-hr-analytics" aria-label="Explore the selected project" data-copy-aria="viewProject">↘</a></div>
+          <div class="pf-viewer-select" id="pf-viewer-select" role="group" aria-label="Choose a project preview" data-copy-aria="previewChoice"><a href="#case-hr-analytics" aria-label="HR Analytics">01</a><a href="#case-pizza-sales" aria-label="Pizza Sales">02</a><a href="#case-supply-chain" aria-label="Supply Chain">03</a><a href="#case-autodeploy" aria-label="AutoDeploy">04</a><a href="#case-unattendbuilder" aria-label="UnattendBuilder">05</a></div>
+          <p class="pf-viewer-note" data-copy="viewerNote">Real projects. Original screenshots. No stock mockups.</p>
         </div>
       </div>
-
-      <!-- Numbers-First Hero Chart (Pre-rendered for No-JS & Hydrated by portfolio.js) -->
-      <div class="pf-hero-bars is-visible" id="pf-hero-bars">
-        <a href="#case-hr-analytics" class="pf-hbar-card" aria-label="Jump to HR Attrition case study: 31% overtime vs 10% no overtime">
-          <div class="pf-hbar-head">
-            <span class="pf-hbar-title">HR Overtime Attrition</span>
-            <span class="pf-hbar-arrow" aria-hidden="true">↓</span>
-          </div>
-          <div class="pf-hbar-rows">
-            <div class="pf-hbar-row">
-              <div class="pf-hbar-meta">
-                <span class="pf-hbar-lbl">Overtime</span>
-                <span class="pf-hbar-val">31%</span>
-              </div>
-              <div class="pf-hbar-track" aria-hidden="true">
-                <div class="pf-hbar-fill" style="--pct: 31;"></div>
-              </div>
-            </div>
-            <div class="pf-hbar-row">
-              <div class="pf-hbar-meta">
-                <span class="pf-hbar-lbl">No overtime</span>
-                <span class="pf-hbar-val">10%</span>
-              </div>
-              <div class="pf-hbar-track" aria-hidden="true">
-                <div class="pf-hbar-fill is-muted" style="--pct: 10;"></div>
-              </div>
-            </div>
-          </div>
-          <span class="pf-hbar-caption">3x attrition (31% vs 10%) across 1,470 employees</span>
-        </a>
-
-        <a href="#case-supply-chain" class="pf-hbar-card" aria-label="Jump to Supply Chain case study: 41.45% stormy weather vs 16.02% cold weather">
-          <div class="pf-hbar-head">
-            <span class="pf-hbar-title">Supply Chain Weather Delays</span>
-            <span class="pf-hbar-arrow" aria-hidden="true">↓</span>
-          </div>
-          <div class="pf-hbar-rows">
-            <div class="pf-hbar-row">
-              <div class="pf-hbar-meta">
-                <span class="pf-hbar-lbl">Stormy weather</span>
-                <span class="pf-hbar-val">41.45%</span>
-              </div>
-              <div class="pf-hbar-track" aria-hidden="true">
-                <div class="pf-hbar-fill" style="--pct: 41.45;"></div>
-              </div>
-            </div>
-            <div class="pf-hbar-row">
-              <div class="pf-hbar-meta">
-                <span class="pf-hbar-lbl">Cold weather</span>
-                <span class="pf-hbar-val">16.02%</span>
-              </div>
-              <div class="pf-hbar-track" aria-hidden="true">
-                <div class="pf-hbar-fill is-muted" style="--pct: 16.02;"></div>
-              </div>
-            </div>
-          </div>
-          <span class="pf-hbar-caption">25,000 shipments • 26.68% overall delay rate</span>
-        </a>
-
-        <a href="#case-pizza-sales" class="pf-hbar-card" aria-label="Jump to Pizza Sales case study: $817.86K revenue across 21,350 orders">
-          <div class="pf-hbar-head">
-            <span class="pf-hbar-title">2015 Retail Revenue</span>
-            <span class="pf-hbar-arrow" aria-hidden="true">↓</span>
-          </div>
-          <div>
-            <div class="pf-hbar-big">$817.86K</div>
-            <div class="pf-hbar-sub">21,350 orders • $38.31 avg order value</div>
-          </div>
-          <span class="pf-hbar-caption">Fridays and Thursdays lead weekly order volume</span>
-        </a>
-
-        <div class="ds-sr-only">
-          <table>
-            <caption>Summary metrics across the three analytics case studies</caption>
-            <thead>
-              <tr>
-                <th>Case Study</th>
-                <th>Metric</th>
-                <th>Value</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>IBM HR Analytics</td><td>Overtime vs Non-Overtime Attrition</td><td>31% vs 10% (1,470 employees)</td></tr>
-              <tr><td>Supply Chain Deliveries</td><td>Stormy vs Cold Weather Delay Rate</td><td>41.45% vs 16.02% (25,000 shipments)</td></tr>
-              <tr><td>Pizza Sales 2015</td><td>Total Revenue and Orders</td><td>$817.86K across 21,350 orders ($38.31 AOV)</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
+      <div class="pf-hero-foot"><span data-copy="location">Based in Damietta, Egypt</span><span data-copy="available">Open to entry-level data roles & internships</span><a href="#projects" data-copy="scroll">Scroll to discover ↓</a></div>
     </section>
-
-    <!-- ======================================================================
-         02. CASE STUDIES (3 INDEPENDENT STACKED SECTIONS)
-         ====================================================================== -->
-    <section class="ds-section" id="projects" aria-labelledby="projects-heading">
-      <div class="ds-section-header">
-        <div class="ds-chips-row" style="margin-block-end: var(--space-2);">
-          <span class="ds-chip" data-pf-text="projSectionTag">Featured Case Studies</span>
-        </div>
-        <h2 class="ds-section-title pf-reveal-heading" id="projects-heading" data-pf-text="projSectionHeading">
-          End-to-End Analytics
-        </h2>
+    <section id="projects" class="pf-section" aria-labelledby="projects-title">
+      <div class="pf-section-head"><div><p class="pf-label"><span class="pf-index">01</span><span data-copy="workKicker">WORK, WITH EVIDENCE</span></p><h2 id="projects-title" class="pf-section-title" data-copy-html="workTitle">Selected <em>work.</em></h2></div><p class="pf-section-note" data-copy="workNote">From the question to the dashboard. From a repeated task to a desktop tool. The actual work is below.</p></div>
+      <div class="pf-work-toolbar"><div id="pf-filters" class="pf-filters" role="group" aria-label="Filter projects" data-copy-aria="filterAria"><button type="button" class="pf-filter" data-filter="all" aria-pressed="true"><span data-copy="allWork">All work</span><small>05</small></button><button type="button" class="pf-filter" data-filter="data" aria-pressed="false"><span data-copy="analysis">Data analysis</span><small>03</small></button><button type="button" class="pf-filter" data-filter="tools" aria-pressed="false"><span data-copy="tools">Desktop tools</span><small>02</small></button></div><span class="pf-label" id="pf-work-count" role="status" aria-live="polite">05 PROJECTS</span></div>
+      <div id="pf-cases-stack" class="pf-project-index">
+        <article class="pf-project" id="case-hr-analytics"><span class="pf-project-num">01</span><div class="pf-project-body"><p class="pf-label">HR ANALYTICS · SQL / POWER BI / DAX / EXCEL</p><h3>IBM HR Analytics — Employee Attrition &amp; Performance</h3><p>1,470 employee records. 31% attrition with overtime versus 10% without it.</p><a class="pf-btn" href="https://esam-haraz.github.io/Data-Analysis/assets/projects/hr-attrition/">Read the case study ↗</a></div><img class="pf-static-image" src="./assets/work/hr-powerbi.webp" width="1280" height="720" loading="lazy" alt="IBM HR Analytics dashboard"></article>
+        <article class="pf-project" id="case-pizza-sales"><span class="pf-project-num">02</span><div class="pf-project-body"><p class="pf-label">RETAIL OPERATIONS · SQL / POWER BI / EXCEL</p><h3>Pizza Sales Performance &amp; Operations Analytics</h3><p>$817.86K revenue across 21,350 orders, with a $38.31 average order value.</p><a class="pf-btn" href="https://esam-haraz.github.io/Data-Analysis/assets/projects/pizza-sales/">Read the case study ↗</a></div><img class="pf-static-image" src="./assets/work/pizza-powerbi.webp" width="1280" height="720" loading="lazy" alt="Pizza Sales dashboard"></article>
+        <article class="pf-project" id="case-supply-chain"><span class="pf-project-num">03</span><div class="pf-project-body"><p class="pf-label">SUPPLY CHAIN · POSTGRESQL / EXCEL</p><h3>Supply Chain &amp; Shipment Deliveries Analysis</h3><p>25,000 shipments. 26.68% overall delay rate; 41.45% in stormy weather versus 16.02% in cold weather.</p><a class="pf-btn" href="https://esam-haraz.github.io/Data-Analysis/assets/projects/supply-chain/">Read the case study ↗</a></div><img class="pf-static-image" src="./assets/work/supply-chain.webp" width="1280" height="720" loading="lazy" alt="Supply Chain Excel dashboard"></article>
+        <article class="pf-project" id="case-autodeploy"><span class="pf-project-num">04</span><div class="pf-project-body"><p class="pf-label">WINDOWS AUTOMATION · PYTHON / PYQT6</p><h3>AutoDeploy 1.1</h3><p>Silent software installations, AppData backups and shortcut restoration after a fresh Windows setup.</p><a class="pf-btn" href="https://esam-haraz.github.io/Desktop-Tools/assets/projects/autodeploy/">Explore AutoDeploy ↗</a></div><img class="pf-static-image" src="./assets/work/autodeploy.webp" width="1280" height="720" loading="lazy" alt="AutoDeploy 1.1 Windows application"></article>
+        <article class="pf-project" id="case-unattendbuilder"><span class="pf-project-num">05</span><div class="pf-project-body"><p class="pf-label">WINDOWS CONFIGURATION · XML / VENTOY</p><h3>UnattendBuilder</h3><p>Prepare and validate Windows 10/11 answer files across 16 sections. Disk selection and partitioning stay manual.</p><a class="pf-btn" href="https://esam-haraz.github.io/Desktop-Tools/assets/projects/unattendbuilder/">Explore UnattendBuilder ↗</a></div><img class="pf-static-image" src="./assets/work/unattendbuilder.webp" width="1280" height="720" loading="lazy" alt="UnattendBuilder configuration interface"></article>
       </div>
-
-      <div class="pf-cases-stack" id="pf-cases-stack">
-        <!-- Case Study 1: IBM HR Analytics -->
-        <article class="pf-case-card" id="case-hr-analytics" aria-labelledby="title-hr-analytics">
-          <div>
-            <div class="pf-case-chips">
-              <span class="ds-chip ds-chip-accent">HR Analytics</span>
-              <span class="ds-chip">SQL</span>
-              <span class="ds-chip">Power BI</span>
-              <span class="ds-chip">DAX</span>
-              <span class="ds-chip">Excel</span>
-              <span class="ds-chip">Source: Kaggle Dataset</span>
-            </div>
-
-            <h3 class="pf-case-title" id="title-hr-analytics">IBM HR Analytics — Employee Attrition &amp; Performance</h3>
-            <p class="pf-case-summary">
-              End-to-end HR analytics solution evaluating 1,470 employee records across SQL, Excel, and Power BI to pinpoint turnover drivers across overtime, income levels, tenure, and job satisfaction.
-            </p>
-
-            <div class="pf-case-kpis">
-              <div class="pf-kpi-box">
-                <strong>1,470</strong>
-                <span>Total Employees</span>
-              </div>
-              <div class="pf-kpi-box">
-                <strong>16.12%</strong>
-                <span>Attrition Rate (237)</span>
-              </div>
-              <div class="pf-kpi-box">
-                <strong>39.76%</strong>
-                <span>Sales Rep Attrition</span>
-              </div>
-            </div>
-
-            <ul class="pf-insights-list">
-              <li>Overtime employees leave at a 31% rate compared to 10% for non-overtime staff (3.1x turnover rate).</li>
-              <li>Sales Representatives record the highest attrition rate across all roles at 39.76%, nearly double the next role.</li>
-              <li>Employees who left earned a lower average monthly income ($4,787) compared to retained employees ($6,832).</li>
-            </ul>
-
-            <div class="pf-rec-box">
-              <strong>Recommendation:</strong>
-              <span>Cap monthly overtime hours and audit compensation/quota structures for Sales Representatives to reduce early-tenure turnover.</span>
-            </div>
-
-            <div class="pf-case-actions">
-              <a href="https://esam-haraz.github.io/Data-Analysis/assets/projects/hr-attrition/" class="ds-btn ds-btn-primary">
-                Read the full case study →
-              </a>
-              <a href="https://github.com/Esam-Haraz/IBM-HR-Analytics-Employee-Attrition-Performance" target="_blank" rel="noopener noreferrer" class="ds-btn ds-btn-secondary">
-                Repository on GitHub ↗
-              </a>
-            </div>
-          </div>
-
-          <div class="pf-device-frame">
-            <div class="pf-device-bar">
-              <div class="pf-device-dots" aria-hidden="true">
-                <span></span><span></span><span></span>
-              </div>
-              <div class="pf-dash-tabs" role="tablist" aria-label="Dashboard switcher">
-                <button type="button" class="pf-dash-tab is-active" role="tab" aria-selected="true" data-proj-id="hr-analytics" data-dash-idx="0">Power BI</button>
-                <button type="button" class="pf-dash-tab" role="tab" aria-selected="false" data-proj-id="hr-analytics" data-dash-idx="1">Excel</button>
-              </div>
-            </div>
-            <button type="button" class="pf-dash-trigger" data-lightbox-proj="0" aria-label="Expand dashboard: IBM HR Analytics — Employee Attrition &amp; Performance">
-              <img id="pf-img-hr-analytics"
-                   src="https://esam-haraz.github.io/Data-Analysis/assets/projects/hr-attrition/PowerBi_Dashboard.webp"
-                   data-asset-name="PowerBi_Dashboard.webp"
-                   alt="IBM HR Analytics — Employee Attrition &amp; Performance — Power BI"
-                   width="1280"
-                   height="720"
-                   loading="lazy">
-              <span class="pf-zoom-hint" aria-hidden="true">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
-                </svg>
-                <span>Expand</span>
-              </span>
-            </button>
-          </div>
-        </article>
-
-        <!-- Case Study 2: Pizza Sales -->
-        <article class="pf-case-card" id="case-pizza-sales" aria-labelledby="title-pizza-sales">
-          <div>
-            <div class="pf-case-chips">
-              <span class="ds-chip ds-chip-accent">Retail Operations</span>
-              <span class="ds-chip">SQL (PostgreSQL)</span>
-              <span class="ds-chip">Power BI</span>
-              <span class="ds-chip">Power Query</span>
-              <span class="ds-chip">Excel</span>
-              <span class="ds-chip">Source: Kaggle Dataset</span>
-            </div>
-
-            <h3 class="pf-case-title" id="title-pizza-sales">Pizza Sales Performance &amp; Operations Analytics</h3>
-            <p class="pf-case-summary">
-              Retail sales &amp; operations pipeline processing 21,350 orders ($817.86K revenue) using Power Query, SQL date conversion, and a 60-30-10 Power BI dashboard to guide staffing and menu strategy.
-            </p>
-
-            <div class="pf-case-kpis">
-              <div class="pf-kpi-box">
-                <strong>$817.86K</strong>
-                <span>Total Revenue</span>
-              </div>
-              <div class="pf-kpi-box">
-                <strong>21,350</strong>
-                <span>Total Orders</span>
-              </div>
-              <div class="pf-kpi-box">
-                <strong>$38.31</strong>
-                <span>Avg Order Value</span>
-              </div>
-            </div>
-
-            <ul class="pf-insights-list">
-              <li>Fridays and Thursdays record the highest weekly order volumes, defining peak kitchen operational windows.</li>
-              <li>The Classic category leads total demand and revenue, while Large (L) size dominates customer preferences.</li>
-              <li>The Thai Chicken Pizza is the top revenue generator, whereas The Brie Carre Pizza records the lowest revenue.</li>
-            </ul>
-
-            <div class="pf-rec-box">
-              <strong>Recommendation:</strong>
-              <span>Concentrate kitchen staffing and prep inventory on Thursday/Friday rush hours, and bundle or replace low-performing items like The Brie Carre Pizza.</span>
-            </div>
-
-            <div class="pf-case-actions">
-              <a href="https://esam-haraz.github.io/Data-Analysis/assets/projects/pizza-sales/" class="ds-btn ds-btn-primary">
-                Read the full case study →
-              </a>
-              <a href="https://github.com/Esam-Haraz/Pizza_Sales" target="_blank" rel="noopener noreferrer" class="ds-btn ds-btn-secondary">
-                Repository on GitHub ↗
-              </a>
-            </div>
-          </div>
-
-          <div class="pf-device-frame">
-            <div class="pf-device-bar">
-              <div class="pf-device-dots" aria-hidden="true">
-                <span></span><span></span><span></span>
-              </div>
-              <div class="pf-dash-tabs" role="tablist" aria-label="Dashboard switcher">
-                <button type="button" class="pf-dash-tab is-active" role="tab" aria-selected="true" data-proj-id="pizza-sales" data-dash-idx="0">Power BI</button>
-                <button type="button" class="pf-dash-tab" role="tab" aria-selected="false" data-proj-id="pizza-sales" data-dash-idx="1">Excel</button>
-              </div>
-            </div>
-            <button type="button" class="pf-dash-trigger" data-lightbox-proj="1" aria-label="Expand dashboard: Pizza Sales Performance &amp; Operations Analytics">
-              <img id="pf-img-pizza-sales"
-                   src="https://esam-haraz.github.io/Data-Analysis/assets/projects/pizza-sales/Power_Bi_Dashboard.webp"
-                   data-asset-name="Power_Bi_Dashboard.webp"
-                   alt="Pizza Sales Performance &amp; Operations Analytics — Power BI"
-                   width="1280"
-                   height="720"
-                   loading="lazy">
-              <span class="pf-zoom-hint" aria-hidden="true">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
-                </svg>
-                <span>Expand</span>
-              </span>
-            </button>
-          </div>
-        </article>
-
-        <!-- Case Study 3: Supply Chain -->
-        <article class="pf-case-card" id="case-supply-chain" aria-labelledby="title-supply-chain">
-          <div>
-            <div class="pf-case-chips">
-              <span class="ds-chip ds-chip-accent">Logistics &amp; Supply Chain</span>
-              <span class="ds-chip">SQL (PostgreSQL)</span>
-              <span class="ds-chip">Microsoft Excel</span>
-              <span class="ds-chip">Data Quality</span>
-              <span class="ds-chip">Source: Kaggle Dataset</span>
-            </div>
-
-            <h3 class="pf-case-title" id="title-supply-chain">Supply Chain &amp; Shipment Deliveries Analysis</h3>
-            <p class="pf-case-summary">
-              Analyzed 25,000 shipment records using PostgreSQL and Excel to uncover delay drivers, cost scaling, and partner performance—resolving duplicate/decimal primary key issues via SERIAL keys.
-            </p>
-
-            <div class="pf-case-kpis">
-              <div class="pf-kpi-box">
-                <strong>25,000</strong>
-                <span>Total Shipments</span>
-              </div>
-              <div class="pf-kpi-box">
-                <strong>26.68%</strong>
-                <span>Overall Delay Rate</span>
-              </div>
-              <div class="pf-kpi-box">
-                <strong>41.45%</strong>
-                <span>Stormy Delay Rate</span>
-              </div>
-            </div>
-
-            <ul class="pf-insights-list">
-              <li>Stormy weather produces a 41.45% delay rate compared to 16.02% in cold weather — nearly a 2.5x difference.</li>
-              <li>Express delivery recorded the lowest average customer rating (2.72 / 5) despite being the fastest shipping mode.</li>
-              <li>Delivery cost scales linearly with distance from 239.64 (0–50 km) up to 1,365.76 (200+ km).</li>
-            </ul>
-
-            <div class="pf-rec-box">
-              <strong>Recommendation:</strong>
-              <span>Build weather buffer times into SLA estimates during stormy seasons, and investigate whether unmet speed expectations explain the low 2.72 Express rating.</span>
-            </div>
-
-            <div class="pf-case-actions">
-              <a href="https://esam-haraz.github.io/Data-Analysis/assets/projects/supply-chain/" class="ds-btn ds-btn-primary">
-                Read the full case study →
-              </a>
-              <a href="https://github.com/Esam-Haraz/Supply-Chain---Shipment-Deliveries" target="_blank" rel="noopener noreferrer" class="ds-btn ds-btn-secondary">
-                Repository on GitHub ↗
-              </a>
-            </div>
-          </div>
-
-          <div class="pf-device-frame">
-            <div class="pf-device-bar">
-              <div class="pf-device-dots" aria-hidden="true">
-                <span></span><span></span><span></span>
-              </div>
-              <div class="pf-dash-tabs" role="tablist" aria-label="Dashboard switcher">
-                <button type="button" class="pf-dash-tab is-active" role="tab" aria-selected="true" data-proj-id="supply-chain" data-dash-idx="0">Excel Dashboard</button>
-              </div>
-            </div>
-            <button type="button" class="pf-dash-trigger" data-lightbox-proj="2" aria-label="Expand dashboard: Supply Chain &amp; Shipment Deliveries Analysis">
-              <img id="pf-img-supply-chain"
-                   src="https://esam-haraz.github.io/Data-Analysis/assets/projects/supply-chain/Excel_Dashboard.webp"
-                   data-asset-name="Excel_Dashboard.webp"
-                   alt="Supply Chain &amp; Shipment Deliveries Analysis — Excel Dashboard"
-                   width="1280"
-                   height="720"
-                   loading="lazy">
-              <span class="pf-zoom-hint" aria-hidden="true">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
-                </svg>
-                <span>Expand</span>
-              </span>
-            </button>
-          </div>
-        </article>
-      </div>
+      <p class="pf-project-footnote" data-copy="projectFootnote">The analytics projects use Kaggle datasets. Findings describe those datasets — not commercial client outcomes. The desktop tools are AI-assisted builds.</p>
     </section>
-
-    <!-- ======================================================================
-         03. SKILLS SECTION
-         ====================================================================== -->
-    <section class="ds-section" id="skills" aria-labelledby="skills-heading">
-      <div class="ds-section-header">
-        <div class="ds-chips-row" style="margin-block-end: var(--space-2);">
-          <span class="ds-chip" data-pf-text="skillsTag">Capabilities</span>
-        </div>
-        <h2 class="ds-section-title pf-reveal-heading" id="skills-heading" data-pf-text="skillsTitle">
-          Technical Stack &amp; Tools
-        </h2>
-      </div>
-
-      <div class="pf-skills-grid" id="pf-skills-grid">
-        <article class="pf-skill-card">
-          <div class="pf-skill-head">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <ellipse cx="12" cy="5" rx="8" ry="3"></ellipse>
-              <path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"></path>
-              <path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"></path>
-            </svg>
-            <h3 class="pf-skill-title">SQL &amp; Databases (PostgreSQL)</h3>
-          </div>
-          <ul class="pf-skill-list">
-            <li>Relational Schema Design &amp; Primary Keys</li>
-            <li>Data Filtering, Sorting &amp; Conditional Logic</li>
-            <li>Aggregations &amp; Grouping (GROUP BY, COUNT, SUM, AVG)</li>
-            <li>Data Quality Auditing &amp; Type Conversion</li>
-          </ul>
-        </article>
-
-        <article class="pf-skill-card">
-          <div class="pf-skill-head">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <rect x="4" y="13" width="4" height="7" rx="1"></rect>
-              <rect x="10" y="9" width="4" height="11" rx="1"></rect>
-              <rect x="16" y="4" width="4" height="16" rx="1"></rect>
-            </svg>
-            <h3 class="pf-skill-title">Power BI &amp; Data Visualization</h3>
-          </div>
-          <ul class="pf-skill-list">
-            <li>Interactive Executive Dashboards</li>
-            <li>Custom DAX Measures (Retention, Attrition, AOV)</li>
-            <li>Power Query Data Cleaning &amp; Transformation</li>
-            <li>60-30-10 Visual Layout &amp; Custom Color Themes</li>
-          </ul>
-        </article>
-
-        <article class="pf-skill-card">
-          <div class="pf-skill-head">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <rect x="3" y="4" width="18" height="16" rx="2"></rect>
-              <path d="M3 10h18M9 4v16"></path>
-            </svg>
-            <h3 class="pf-skill-title">Microsoft Excel Analytics</h3>
-          </div>
-          <ul class="pf-skill-list">
-            <li>Dynamic Pivot Tables &amp; Pivot Charts</li>
-            <li>Interactive Slicers &amp; Cross-Filtering Dashboards</li>
-            <li>Exploratory Data Analysis (EDA) &amp; Type Validation</li>
-            <li>Data Cleaning &amp; Duplicate Handling</li>
-          </ul>
-        </article>
-
-        <article class="pf-skill-card">
-          <div class="pf-skill-head">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <polyline points="16 18 22 12 16 6"></polyline>
-              <polyline points="8 6 2 12 8 18"></polyline>
-            </svg>
-            <h3 class="pf-skill-title">Python (Expanding) &amp; Workflow</h3>
-          </div>
-          <ul class="pf-skill-list">
-            <li>Currently Expanding: Pandas, Polars &amp; NumPy</li>
-            <li>Core Python &amp; File Handling (250+ Practice Scripts)</li>
-            <li>Pattern Matching with Regular Expressions (Regex)</li>
-            <li>Git, GitHub &amp; Bilingual Markdown Documentation</li>
-          </ul>
-        </article>
-      </div>
+    <section id="skills" class="pf-section" aria-labelledby="skills-title">
+      <div class="pf-section-head"><div><p class="pf-label"><span class="pf-index">02</span><span data-copy="skillKicker">CAPABILITY, NOT PERCENTAGES</span></p><h2 id="skills-title" class="pf-section-title" data-copy-html="skillTitle">The tools.<br><em>The proof.</em></h2></div><p class="pf-section-note" data-copy="skillNote">Pick a skill to see what I do with it — and the project where you can check the work.</p></div>
+      <div class="pf-skills-layout"><div id="pf-skill-tabs" class="pf-skill-tabs" role="tablist" aria-orientation="vertical" aria-label="Skills" data-copy-aria="skillsAria"><span>SQL &amp; PostgreSQL</span><span>Power BI &amp; DAX</span><span>Microsoft Excel</span><span>Python &amp; workflow</span></div><div class="pf-skill-panel" id="pf-skill-panel" role="tabpanel"><p>SQL, relational schema design, aggregations, data quality auditing. Power BI and DAX, interactive dashboards, Power Query. Excel, Pivot Tables, charts and slicers. Expanding into Python analysis with Pandas, Polars and NumPy.</p></div></div>
     </section>
-
-    <!-- ======================================================================
-         04. BEYOND ANALYSIS (COMPACT AUTODEPLOY CARD + SERVICES HUB LINK)
-         ====================================================================== -->
-    <section class="ds-section" id="beyond" aria-labelledby="beyond-heading">
-      <div class="ds-section-header">
-        <div class="ds-chips-row" style="margin-block-end: var(--space-2);">
-          <span class="ds-chip" data-pf-text="beyondTag">Beyond Analysis</span>
-        </div>
-        <h2 class="ds-section-title pf-reveal-heading" id="beyond-heading" data-pf-text="beyondTitle">
-          Desktop Automation &amp; Tools
-        </h2>
-      </div>
-
-      <p class="pf-beyond-intro" data-pf-text="beyondIntro">
-        In addition to data analytics case studies, I design and build standalone Windows desktop utilities to automate repetitive system workflows.
-      </p>
-
-      <article class="pf-beyond-card">
-        <div class="pf-beyond-body">
-          <div class="pf-beyond-title-row">
-            <h3 style="font-size: var(--text-h3);" data-pf-text="beyondCardTitle">
-              AutoDeploy v1.2.0 — Post-Format Windows Setup Automation
-            </h3>
-            <span class="ds-chip">Python</span>
-            <span class="ds-chip">PyQt6</span>
-            <span class="ds-chip">AI-Assisted Build</span>
-          </div>
-          <p class="pf-beyond-desc" data-pf-text="beyondCardDesc">
-            A standalone zero-dependency Python/PyQt6 utility that automates silent software installations, AppData backups, and shortcut restoration after a fresh Windows format.
-          </p>
-        </div>
-
-        <a href="https://esam-haraz.github.io/Desktop-Tools/assets/projects/autodeploy/"
-           data-cfg-href="AUTODEPLOY_URL"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="ds-btn ds-btn-secondary"
-           data-pf-text="beyondCardBtn">
-          Explore AutoDeploy ↗
-        </a>
-      </article>
-
-      <a href="https://esam-haraz.github.io/hub/"
-         data-cfg-href="HUB_URL"
-         class="pf-hub-text-link"
-         data-pf-text="beyondHubLink">
-        Freelance &amp; tools: Services Hub ↗
-      </a>
+    <section id="about" class="pf-section pf-about" aria-labelledby="about-title">
+      <div class="pf-about-statement"><p class="pf-label"><span class="pf-index">03</span><span data-copy="aboutKicker">THE PERSON BEHIND THE WORK</span></p><h2 id="about-title" class="pf-section-title" data-copy-html="aboutTitle">A research mindset.<br><em>A builder's instinct.</em></h2><span class="pf-signature" aria-hidden="true">eh.</span></div>
+      <div class="pf-about-story"><p class="pf-about-lead" data-source="aboutStory">My academic background in Education trained me in research methodologies, hypothesis testing, and communicating complex concepts clearly. Today, I apply that structured analytical rigor to clean raw data, uncover business drivers, and build clear dashboards.</p><div class="pf-education"><span class="pf-label" data-copy="education">EDUCATION</span><h3 data-source="eduDegree">Bachelor of Education (B.Ed.) — Damietta University</h3><p data-source="eduDate">Graduated Jul 2026 (Sep 2022 – Jul 2026) | Damietta, Egypt</p><p data-source="eduDesc">Focused on quantitative data processing and structured research methodology.</p></div><div class="pf-learning"><span class="pf-status-dot" aria-hidden="true"></span><div><span class="pf-label" data-copy="learningLabel">CURRENTLY EXPANDING</span><p data-copy="learningText">Python data analysis with Pandas, Polars and NumPy. Learning in progress, not a claim of production expertise.</p></div></div></div>
     </section>
-
-    <!-- ======================================================================
-         05. ABOUT & EDUCATION
-         ====================================================================== -->
-    <section class="ds-section" id="about" aria-labelledby="edu-heading">
-      <div class="ds-section-header">
-        <div class="ds-chips-row" style="margin-block-end: var(--space-2);">
-          <span class="ds-chip" data-pf-text="eduTag">About &amp; Academic Background</span>
-        </div>
-        <h2 class="ds-section-title pf-reveal-heading" id="edu-heading" data-pf-text="eduHeading">
-          Analytical Mindset &amp; Education
-        </h2>
-      </div>
-
-      <div class="pf-about-edu-grid">
-        <div class="pf-info-card">
-          <p data-pf-text="aboutStory">
-            My academic background in Education trained me in research methodologies, hypothesis testing, and communicating complex concepts clearly. Today, I apply that structured analytical rigor to clean raw data, uncover business drivers, and build clear dashboards.
-          </p>
-        </div>
-
-        <div class="pf-info-card">
-          <h3 style="font-size: var(--text-h3);" data-pf-text="eduDegree">
-            Bachelor of Education (B.Ed.) — Damietta University
-          </h3>
-          <div class="pf-edu-meta" data-pf-text="eduDate">
-            Graduated Jul 2026 (Sep 2022 – Jul 2026) | Damietta, Egypt
-          </div>
-          <p style="font-size: var(--text-sm); color: var(--ink-muted);" data-pf-text="eduDesc">
-            Focused on quantitative data processing and structured research methodology.
-          </p>
-        </div>
-      </div>
+    <section id="contact" class="pf-section pf-contact" aria-labelledby="contact-title">
+      <p class="pf-label"><span class="pf-index">04</span><span data-copy="contactKicker">A GOOD QUESTION IS A GOOD START</span></p>
+      <div class="pf-contact-grid"><div><h2 id="contact-title" class="pf-contact-title" data-copy-html="contactTitle">Let's find<br><em>the useful answer.</em></h2><p class="pf-contact-intro" data-source="contactSub">Seeking Data Analyst internships and entry-level opportunities.</p><p class="pf-contact-availability" data-copy="contactLocation">Damietta, Egypt · Remote, hybrid &amp; on-site</p></div><div class="pf-contact-card"><span class="pf-label" data-copy="startConversation">START A CONVERSATION</span><a class="pf-email" href="mailto:esamv20@gmail.com" data-email-link><bdi>esamv20@gmail.com</bdi><span aria-hidden="true">↗</span></a><button class="pf-btn pf-copy-email" type="button" data-copy-email><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h4"/></svg><span data-copy="copyEmail">Copy email</span></button><div class="pf-socials"><a class="pf-btn" data-cfg-href="LINKEDIN" href="https://www.linkedin.com/in/esam-haraz-459925402" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a class="pf-btn" data-cfg-href="GITHUB" href="https://github.com/Esam-Haraz" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a class="pf-btn" data-cfg-href="CV_URL" href="https://drive.google.com/file/d/1RmhGB0Nvr3bI8VKO4Y__9YSiyUP0d5Ad/view?usp=drive_link" target="_blank" rel="noopener noreferrer" data-copy="cv">Open résumé ↗</a></div></div></div>
     </section>
-
   </main>
-
-  <!-- ========================================================================
-       06. CONTACT & FOOTER
-       ======================================================================== -->
-  <footer class="ds-footer" id="contact">
-    <div class="ds-container">
-      <div class="pf-contact-grid">
-        <div>
-          <div class="ds-chips-row" style="margin-block-end: var(--space-2);">
-            <span class="ds-chip" data-pf-text="contactTag">Get In Touch</span>
-          </div>
-          <h2 class="ds-section-title pf-reveal-heading" data-pf-text="contactHeading">
-            Ready to Contribute to Data-Driven Teams
-          </h2>
-          <p style="color: var(--ink-muted); margin-block-end: var(--space-3);" data-pf-text="contactSub">
-            Seeking Data Analyst internships and entry-level opportunities.
-          </p>
-          <span class="ds-chip" data-pf-text="contactAvailBadge">
-            Damietta, Egypt • Open to Remote, Hybrid &amp; On-Site
-          </span>
-        </div>
-
-        <div class="pf-contact-links">
-          <a href="mailto:esamv20@gmail.com" class="pf-contact-row" aria-label="Send email to esamv20@gmail.com">
-            <span class="pf-contact-left">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-                <path d="M3 7l9 6 9-6"></path>
-              </svg>
-              <span>esamv20@gmail.com</span>
-            </span>
-            <span class="ds-mono">Email ↗</span>
-          </a>
-
-          <a href="https://drive.google.com/file/d/1RmhGB0Nvr3bI8VKO4Y__9YSiyUP0d5Ad/view?usp=drive_link"
-             data-cfg-href="CV_URL"
-             target="_blank"
-             rel="noopener noreferrer"
-             class="pf-contact-row"
-             aria-label="Download CV PDF on Google Drive">
-            <span class="pf-contact-left">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-                <line x1="16" y1="13" x2="8" y2="13"></line>
-                <line x1="16" y1="17" x2="8" y2="17"></line>
-              </svg>
-              <span data-pf-text="ctaCv">Download CV (PDF) ↗</span>
-            </span>
-            <span class="ds-mono">Drive ↗</span>
-          </a>
-
-          <a href="https://www.linkedin.com/in/esam-haraz-459925402"
-             data-cfg-href="LINKEDIN"
-             target="_blank"
-             rel="noopener noreferrer"
-             class="pf-contact-row"
-             aria-label="Visit Esam Haraz LinkedIn Profile">
-            <span class="pf-contact-left">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="3"></rect>
-                <path d="M8 11v5M8 8v.01M12 16v-5c0-1.1.9-2 2-2s2 .9 2 2v5"></path>
-              </svg>
-              <span>linkedin.com/in/esam-haraz</span>
-            </span>
-            <span class="ds-mono">LinkedIn ↗</span>
-          </a>
-
-          <a href="https://github.com/Esam-Haraz"
-             data-cfg-href="GITHUB"
-             target="_blank"
-             rel="noopener noreferrer"
-             class="pf-contact-row"
-             aria-label="Visit Esam Haraz GitHub Profile">
-            <span class="pf-contact-left">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"></path>
-              </svg>
-              <span>github.com/Esam-Haraz</span>
-            </span>
-            <span class="ds-mono">GitHub ↗</span>
-          </a>
-        </div>
-      </div>
-
-      <div class="ds-footer-bottom" style="margin-block-start: var(--space-6);">
-        <span data-pf-text="footerCopy">© 2026 Esam Haraz. Hosted on GitHub Pages.</span>
-        <span class="ds-mono">SQL • Excel • Power BI • Python</span>
-      </div>
-    </div>
-  </footer>
+  <footer class="pf-footer pf-container"><span data-copy="copyright">© 2026 Esam Haraz</span><span data-copy="footerNote">Questions first. Evidence always.</span><a href="#hero" class="pf-top-link" data-copy="backTop">Back to top ↑</a></footer>
+  <nav class="pf-page-index" aria-label="On this page" data-copy-aria="pageIndex"><a href="#projects" data-copy="indexWork">Work</a><a href="#skills" data-copy="indexSkills">Toolkit</a><a href="#about" data-copy="indexAbout">About</a><a href="#contact" data-copy="indexContact">Contact</a><button type="button" data-command aria-label="Search this portfolio" data-copy-aria="searchAria"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><kbd aria-hidden="true">Ctrl K</kbd></button></nav>
+  <dialog class="pf-lightbox" id="pf-lightbox" aria-labelledby="pf-lightbox-title"><div class="pf-lightbox-bar"><span id="pf-lightbox-title"></span><button type="button" class="pf-icon" data-close-lightbox aria-label="Close preview" data-copy-aria="closePreview">×</button></div><img id="pf-lightbox-img" alt=""><p data-copy="lightboxNote">Original project screenshot · Press Escape to close</p></dialog>
+  <dialog class="pf-dialog" id="pf-dialog" aria-labelledby="pf-dialog-title"><div class="pf-dialog-head"><h2 id="pf-dialog-title"></h2><button type="button" class="pf-icon" data-close-dialog aria-label="Close" data-copy-aria="close">×</button></div><div id="pf-dialog-body"></div></dialog>
+  <div class="pf-notice" id="pf-notice" role="status" aria-live="polite"></div>
+  <div id="pf-language-wipe" class="pf-language-wipe" aria-hidden="true"><span></span></div>
 </body>
 </html>

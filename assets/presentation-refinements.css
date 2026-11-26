@@ -1,0 +1,83 @@
+/* The selected graphite/ivory palette overrides the original rose tokens.
+   Scope all colors to Portfolio; sibling sites keep their own identities. */
+html[data-site="portfolio"] {
+  --bg-paper:#191b1c;--bg-surface:#272a2b;--bg-sunken:#121516;
+  --ink:#f3f0e8;--ink-muted:#bebbb3;--rule:#464641;--rule-strong:#807d74;
+  --site-accent:#d0c7b6;--ink-on-accent:#252829;--accent-line:#d0c7b6;
+  --ribbon-one:#b5ab99;--ribbon-two:#81796c;
+  --panel:rgba(39,42,43,.86);--glass:rgba(25,27,28,.95);
+  --soft:rgba(208,199,182,.07);
+}
+html[data-site="portfolio"][data-theme="light"] {
+  --bg-paper:#f8f6f0;--bg-surface:#fffefa;--bg-sunken:#eeebe3;
+  --ink:#333638;--ink-muted:#626158;--rule:#dbd7cd;--rule-strong:#979388;
+  --site-accent:#d0c7b6;--ink-on-accent:#252829;--accent-line:#625746;
+  --ribbon-one:#8a806f;--ribbon-two:#aea38e;
+  --panel:rgba(255,254,250,.9);--glass:rgba(248,246,240,.96);
+  --soft:rgba(98,87,70,.055);
+}
+html[data-site="portfolio"] :is(.pf-btn,.pf-icon,.pf-round,.pf-filter,.pf-socials a,.pf-summary-link,.pf-top-link) {
+  box-shadow:0 0 12px color-mix(in srgb,var(--ribbon-one) 6%,transparent);
+}
+html[data-site="portfolio"] :is(.pf-btn,.pf-icon,.pf-round,.pf-filter,.pf-summary-link,.pf-top-link):hover {
+  box-shadow:0 0 18px color-mix(in srgb,var(--ribbon-one) 14%,transparent);
+}
+html[data-site="portfolio"] dialog::backdrop {background:rgba(12,14,15,.82)}
+/* Override both inline 404 strokes and the original home-page SVG stops. */
+html[data-site="portfolio"] .pf-ribbon-a {stroke:var(--ribbon-one)}
+html[data-site="portfolio"] .pf-ribbon-b {stroke:var(--ribbon-two)}
+html[data-site="portfolio"] #ribbon-ink stop {stop-color:var(--ribbon-one)}
+html[data-site="portfolio"] #ribbon-ink stop:last-child {stop-color:var(--ribbon-two)}
+/* Keep a kicker and its large title in separate block formatting contexts.
+   The original .pf-neon inline-block let both share the same line in RTL. */
+html[data-site="portfolio"] :is(.pf-section-head>div,.pf-about-statement) {min-inline-size:0}
+html[data-site="portfolio"] :is(.pf-section-head>div,.pf-about-statement)>.pf-label {display:flex}
+html[data-site="portfolio"] .pf-section-title.pf-neon {
+  display:block;inline-size:fit-content;max-inline-size:100%;overflow-wrap:break-word;
+  margin-block-start:1.3rem;
+}
+html[data-site="portfolio"] .pf-signature {
+  display:block;inline-size:fit-content;direction:ltr;unicode-bidi:isolate;
+  margin-block-start:3rem;margin-inline:.5rem;line-height:1.2;padding:.12em .18em .12em .04em;
+}
+html[data-site="portfolio"][lang="ar"] .pf-about-statement>.pf-signature {display:none}
+html[data-site="portfolio"] .pf-section-note {flex:0 1 22rem}
+html[data-site="portfolio"] .pf-section-head>div {flex:1 1 0}
+/* Native SVG stays sharp at every DPR. A small moving highlight casts its own
+   low-opacity light; there is no full-screen blur or extra animation loop. */
+html[data-site="portfolio"] .pf-ribbons {opacity:.56}
+html[data-site="portfolio"][data-theme="light"] .pf-ribbons {opacity:.4}
+html[data-site="portfolio"] .pf-ribbons path {
+  stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;
+  shape-rendering:geometricPrecision;
+}
+html[data-site="portfolio"] .pf-ribbon-a path:nth-child(3) {stroke-width:.84}
+html[data-site="portfolio"] .pf-ribbon-b path:nth-child(2) {stroke-width:.96}
+html[data-site="portfolio"] .pf-ribbon-b path:nth-child(3) {stroke-width:.6}
+html[data-site="portfolio"] :is(.pf-ribbon-a,.pf-ribbon-b)>path:first-child {
+  stroke:var(--ribbon-one);stroke-width:1.68;stroke-dasharray:180 1800;
+  animation:pf-neon-travel 14s linear infinite;
+  filter:drop-shadow(0 0 2px color-mix(in srgb,var(--ribbon-one) 28%,transparent))
+         drop-shadow(0 0 9px color-mix(in srgb,var(--ribbon-one) 15%,transparent));
+}
+html[data-site="portfolio"] .pf-ribbon-b>path:first-child {
+  stroke-width:1.32;animation-duration:18s;animation-delay:-8s;
+}
+@keyframes pf-neon-travel {from{stroke-dashoffset:0}to{stroke-dashoffset:-1980}}
+@media (hover:none),(pointer:coarse) {
+  html[data-site="portfolio"] :is(.pf-ribbon-a,.pf-ribbon-b)>path:first-child {animation-duration:22s}
+}
+html[data-site="portfolio"].pf-static .pf-ribbons path {
+  animation:none;stroke-dasharray:none;filter:none;
+}
+html[data-site="portfolio"].pf-paused .pf-ribbons path {animation-play-state:paused}
+@media (prefers-reduced-motion:reduce) {
+  html[data-site="portfolio"] .pf-ribbons path {animation:none;stroke-dasharray:none;filter:none}
+}
+@media print {
+  html[data-site="portfolio"],html[data-site="portfolio"][data-theme="light"] {
+    --bg-paper:#fff;--bg-surface:#fff;--ink:#252829;--ink-muted:#55554e;
+    --accent-line:#625746;--site-accent:#d0c7b6;
+  }
+  html[data-site="portfolio"] .pf-signature {display:none}
+}

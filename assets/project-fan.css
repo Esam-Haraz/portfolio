@@ -1,0 +1,61 @@
+/* A photographic fan: reference-inspired opening/twist, not a WebGL ornament.
+   The selected screenshot always ends front-on with contain sizing. */
+#pf-viewer.pf-fan-ready .pf-fan-viewport {
+  overflow:clip;padding:1.7rem 6% 2rem;margin-inline:-.5rem;
+  touch-action:pan-y;user-select:none;-webkit-user-select:none;
+}
+#pf-viewer .pf-fan-stage {position:relative;perspective:1200px;isolation:isolate}
+#pf-viewer .pf-fan-stage:focus-visible {outline:2px solid var(--accent-line);outline-offset:6px}
+#pf-viewer.pf-fan-ready .pf-viewer-sheet {
+  visibility:hidden;pointer-events:none;margin:0;
+}
+#pf-viewer .pf-fan-card {
+  position:absolute;inset:0;display:flex;flex-direction:column;gap:0;
+  inline-size:100%;block-size:100%;min-inline-size:0;min-block-size:0;
+  padding:1.15rem 1.15rem .75rem;border:1px solid var(--rule-strong);
+  border-radius:3px;background:var(--bg-surface);color:var(--ink);
+  text-align:start;transform-origin:50% 112%;backface-visibility:hidden;
+  box-shadow:0 .3rem .7rem #00000016;
+  -webkit-tap-highlight-color:transparent;overflow:hidden;
+}
+#pf-viewer .pf-fan-card::before {
+  content:"";position:absolute;inset:3px;pointer-events:none;
+  border:1px solid color-mix(in srgb,var(--ribbon-one) 20%,transparent);
+}
+#pf-viewer .pf-fan-card::after {
+  content:"";position:absolute;inset:-40%;pointer-events:none;opacity:0;
+  background:linear-gradient(112deg,transparent 42%,color-mix(in srgb,var(--site-accent) 12%,transparent) 49%,transparent 57%);
+  transform:translateX(-80%);
+}
+#pf-viewer.is-fan-moving .pf-fan-card::after {animation:pf-fan-glint .9s ease-out}
+#pf-viewer .pf-fan-card img {
+  display:block;inline-size:100%;block-size:0;flex:1 1 auto;min-block-size:0;
+  object-fit:contain;background:#151515;pointer-events:none;
+}
+#pf-viewer .pf-fan-card .pf-sheet-caption {flex:0 0 auto;min-inline-size:0}
+#pf-viewer .pf-fan-domain {
+  overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+}
+#pf-viewer .pf-fan-card .pf-sheet-star {font:400 1.3rem/1 "Newsreader",Georgia,serif}
+#pf-viewer .pf-fan-card[aria-current="true"] {border-color:var(--ribbon-one);cursor:grab}
+#pf-viewer .pf-fan-card:active {cursor:grabbing}
+#pf-viewer .pf-fan-card:focus-visible {outline:2px solid var(--accent-line);outline-offset:4px}
+#pf-viewer .pf-fan-instructions {
+  color:var(--ink-muted);font-size:.75rem;line-height:1.7;
+  margin-block:.25rem .6rem;
+}
+#pf-viewer.pf-fan-ready .pf-viewer-caption {margin-block-start:0}
+@keyframes pf-fan-glint {
+  0% {transform:translateX(-80%);opacity:0}
+  35% {opacity:.8}
+  100% {transform:translateX(80%);opacity:0}
+}
+@media(max-width:539px) {
+  #pf-viewer.pf-fan-ready .pf-fan-viewport {padding:1.2rem 7% 1.6rem}
+  #pf-viewer .pf-fan-card {padding:.75rem .75rem .5rem}
+  #pf-viewer .pf-fan-instructions {font-size:.72rem}
+}
+@media(prefers-reduced-motion:reduce) {
+  #pf-viewer.is-fan-moving .pf-fan-card::after {animation:none}
+}
+html.pf-static #pf-viewer .pf-fan-card::after {animation:none}

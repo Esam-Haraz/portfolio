@@ -1,1057 +1,235 @@
-/* ============================================================================
-   PORTFOLIO INTERACTIVE ENGINE — DESIGN SYSTEM v1.1 (VANILLA JS)
-   Author: Esam Haraz
-   Path: portfolio/assets/portfolio.js
-   ============================================================================ */
-
-(function () {
+/* Progressive enhancement for a static, bilingual editorial portfolio. */
+(() => {
   "use strict";
-
-  /* --------------------------------------------------------------------------
-     1. CONFIGURATION & CONSTANTS
-     -------------------------------------------------------------------------- */
-  const DEFAULT_CFG = {
-    HUB_URL: "https://esam-haraz.github.io/hub/",
-    DESKTOP_TOOLS_URL: "https://esam-haraz.github.io/Desktop-Tools/",
-    AUTODEPLOY_URL: "https://esam-haraz.github.io/Desktop-Tools/assets/projects/autodeploy/",
-    DATA_URL: "https://esam-haraz.github.io/Data-Analysis/",
-    PORTFOLIO_URL: "https://esam-haraz.github.io/portfolio/",
-    CV_URL: "https://drive.google.com/file/d/1RmhGB0Nvr3bI8VKO4Y__9YSiyUP0d5Ad/view?usp=drive_link",
-    EMAIL: "esamv20@gmail.com",
-    LINKEDIN: "https://www.linkedin.com/in/esam-haraz-459925402",
-    GITHUB: "https://github.com/Esam-Haraz"
+  const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+  const root=document.documentElement,store=window.PORTFOLIO_I18N;
+  if(!store)return;
+  const cfg=Object.assign({EMAIL:"esamv20@gmail.com",CV_URL:"https://drive.google.com/file/d/1RmhGB0Nvr3bI8VKO4Y__9YSiyUP0d5Ad/view?usp=drive_link",GITHUB:"https://github.com/Esam-Haraz"},window.SITE_CONFIG||{});
+  const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const motion=matchMedia("(prefers-reduced-motion: reduce)"),fine=matchMedia("(hover: hover) and (pointer: fine)");
+  const saving=navigator.connection?.saveData===true,isHome=!!$("#pf-cases-stack"),home=isHome?"":"./";
+  let lang=root.lang==="ar"?"ar":"en",filter="all",skill=0,preview=0,dialogMode="",wiping=false;
+  let dialogTrigger=null,noticeTimer,frame=0,shownProgress=0,targetProgress=0,activeMotion=null,headingObserver;
+  const openCases=new Set(),dashTabs=new Map(),moving=new Map();
+  const copy={
+    en:{
+      skip:"Skip to content",name:"Esam Haraz",firstName:"Esam",lastName:"Haraz.",homeAria:"Esam Haraz — Home",network:"Sites network",siteHub:"Services Hub",siteTools:"Desktop Tools",siteData:"Data Analysis",sitePortfolio:"Portfolio",
+      searchAria:"Search this portfolio",heroEyebrow:"DATA ANALYST · BUILDER",edition:"SELECTED WORK / 2026",manifesto:"Clearer data.<br><em>Less repetitive work.</em>",
+      intro:"I turn business questions into clear analysis with SQL, Excel and Power BI — and build Windows tools for the work that should not be done twice.",
+      explore:"Explore the work ↘",cv:"Open résumé ↗",overviewAction:"Hiring? Get the 60-second overview.",viewerLabel:"A CLOSER LOOK AT THE WORK",selectedProject:"SELECTED PROJECT",viewProject:"Explore the selected project",previewChoice:"Choose a project preview",viewerNote:"Real projects. Original screenshots. No stock mockups.",
+      location:"Based in Damietta, Egypt",available:"Open to entry-level data roles & internships",scroll:"Scroll to discover ↓",
+      workKicker:"WORK, WITH EVIDENCE",workTitle:"Selected <em>work.</em>",workNote:"From the question to the dashboard. From a repeated task to a desktop tool. The actual work is below.",filterAria:"Filter projects",allWork:"All work",analysis:"Data analysis",tools:"Desktop tools",projectCount:"projects",projectFootnote:"The analytics projects use Kaggle datasets. Findings describe those datasets — not commercial client outcomes. The desktop tools are AI-assisted builds.",
+      skillKicker:"CAPABILITY, NOT PERCENTAGES",skillTitle:"The tools.<br><em>The proof.</em>",skillNote:"Pick a skill to see what I do with it — and the project where you can check the work.",skillsAria:"Skills",proof:"SEE IT IN THE WORK",skillLabels:["SQL & PostgreSQL","Power BI & DAX","Microsoft Excel","Python & workflow"],
+      aboutKicker:"THE PERSON BEHIND THE WORK",aboutTitle:"A research mindset.<br><em>A builder's instinct.</em>",education:"EDUCATION",learningLabel:"CURRENTLY EXPANDING",learningText:"Python data analysis with Pandas, Polars and NumPy. Learning in progress, not a claim of production expertise.",
+      contactKicker:"A GOOD QUESTION IS A GOOD START",contactTitle:"Let's find<br><em>the useful answer.</em>",contactLocation:"Damietta, Egypt · Remote, hybrid & on-site",startConversation:"START A CONVERSATION",copyEmail:"Copy email",copied:"Email copied.",copyManual:"Automatic copying is unavailable. Select and copy this address:",emailLabel:"Email address",copyright:"© 2026 Esam Haraz",footerNote:"Questions first. Evidence always.",backTop:"Back to top ↑",
+      pageIndex:"On this page",indexWork:"Work",indexSkills:"Toolkit",indexAbout:"About",indexContact:"Contact",closePreview:"Close preview",close:"Close",lightboxNote:"Original project screenshot · Press Escape to close",expand:"Expand screenshot",dashboardChoice:"Dashboard preview",originalScreenshot:"Original screenshot",source:"Kaggle dataset",assisted:"AI-assisted build",caseDetails:"Findings & recommendation",toolDetails:"What it does · What to know",recommendation:"Recommendation",important:"Important to know",readCase:"Full case study ↗",exploreTool:"Explore the tool ↗",repository:"Source code ↗",imageError:"This screenshot could not be loaded. Open the project for its original preview.",
+      overviewTitle:"The 60-second overview",overviewRole:"Data analyst.<br><em>Hands-on builder.</em>",overviewText:"Esam Haraz · Based in Damietta, Egypt. Seeking internships and entry-level Data Analyst opportunities; open to remote, hybrid and on-site work.",
+      overviewData:"Three end-to-end analytics studies",overviewDataText:"1,470 employee records · 21,350 retail orders · 25,000 shipments. SQL, Power BI, DAX and Excel, with findings, dashboards and source repositories.",
+      overviewTools:"Two Windows desktop tools",overviewToolsText:"AutoDeploy 1.1 and UnattendBuilder. AI-assisted builds with interactive product presentations.",overviewEducation:"Education & current learning",overviewEducationText:"B.Ed., Damietta University · Jul 2026. Expanding into Pandas, Polars and NumPy.",print:"Print portfolio",viewWork:"Explore the evidence ↗",
+      searchTitle:"Find something useful.",searchPlaceholder:"A project, a skill, or an action…",searchLabel:"Search projects, sections and actions",searchResults:"Search results",searchHint:"↑ ↓ Navigate · Enter Open · Esc Close · Ctrl / ⌘ K Search",noResults:"No matches. Try SQL, Excel, Windows or CV.",action:"Action",section:"Section",project:"Project",themeAction:"Switch theme",languageAction:"التبديل إلى العربية",overviewKeywords:"recruiter hiring resume summary cv",errorLabel:"AN UNEXPECTED DETOUR",errorTitle:"This page isn't in the index.",errorText:"The address may have changed. The work, the profile and the ways to get in touch are still here.",errorHome:"Back to the portfolio ↗",errorWork:"Explore selected work ↗",
+      domains:["HR ANALYTICS","RETAIL OPERATIONS","SUPPLY CHAIN","WINDOWS AUTOMATION","WINDOWS CONFIGURATION"],captions:["People, behind the percentages.","What moves the menu?","When the weather changes the plan.","A fresh start, without the busywork.","Configure once. Set up with intent."],
+      metricLabels:["Overtime attrition, compared with 10% without overtime","Retail revenue analyzed across 21,350 orders","Shipments analyzed from raw data to an Excel dashboard","Current AutoDeploy version","Explained configuration sections"],themeLight:"Switch to light mode",themeDark:"Switch to dark mode"
+    },
+    ar:{
+      skip:"تخطي إلى المحتوى",name:"عصام حراز",firstName:"عصام",lastName:"حراز.",homeAria:"عصام حراز — الرئيسية",network:"التنقل بين المواقع",siteHub:"المركز الرئيسي",siteTools:"أدوات سطح المكتب",siteData:"تحليل البيانات",sitePortfolio:"معرض الأعمال",
+      searchAria:"البحث في معرض الأعمال",heroEyebrow:"محلل بيانات · مطوّر أدوات",edition:"أعمال مختارة / 2026",manifesto:"بيانات أوضح.<br><em>ومهام متكررة أقل.</em>",
+      intro:"أحوّل أسئلة العمل إلى تحليل واضح باستخدام SQL وExcel وPower BI، وأبني أدوات لويندوز تختصر المهام التي لا تستحق تكرارها يدوياً.",
+      explore:"استكشف الأعمال ↙",cv:"السيرة الذاتية ↗",overviewAction:"تبحث عن محلل بيانات؟ الملف المختصر في دقيقة.",viewerLabel:"نظرة أقرب إلى الأعمال",selectedProject:"مشروع مختار",viewProject:"استكشاف المشروع المختار",previewChoice:"اختيار مشروع للمعاينة",viewerNote:"مشاريع حقيقية. صور أصلية. دون نماذج صورية.",
+      location:"من دمياط، مصر",available:"متاح لفرص التدريب والوظائف التأسيسية في البيانات",scroll:"اكتشف المزيد بالتمرير ↓",
+      workKicker:"أعمال يمكنك التحقق منها",workTitle:"أعمال <em>مختارة.</em>",workNote:"من سؤال العمل إلى لوحة التحكم، ومن مهمة متكررة إلى أداة مستقلة. هنا المشاريع وما وراءها.",filterAria:"تصفية المشاريع",allWork:"كل الأعمال",analysis:"تحليل البيانات",tools:"أدوات ويندوز",projectCount:"مشاريع",projectFootnote:"تستخدم المشاريع التحليلية مجموعات بيانات Kaggle. تصف النتائج تلك البيانات، وليست نتائج تجارية لعملاء. بُنيت أدوات سطح المكتب بمساعدة الذكاء الاصطناعي.",
+      skillKicker:"المهارة بالدليل، لا بالنسب",skillTitle:"الأدوات.<br><em>والدليل.</em>",skillNote:"اختر مهارة لتعرف كيف أستخدمها، ثم انتقل إلى المشروع الذي يوضح التطبيق.",skillsAria:"المهارات",proof:"التطبيق في المشاريع",skillLabels:["SQL وPostgreSQL","Power BI وDAX","Microsoft Excel","Python وأدوات العمل"],
+      aboutKicker:"الشخص وراء هذه الأعمال",aboutTitle:"عقلية باحث.<br><em>وشغف بالتطوير.</em>",education:"التعليم",learningLabel:"أتوسع حالياً في",learningText:"تحليل البيانات باستخدام Python ومكتبات Pandas وPolars وNumPy. تعلّم مستمر، وليس ادعاء خبرة إنتاجية.",
+      contactKicker:"البداية سؤال يستحق الإجابة",contactTitle:"لنصل إلى<br><em>الإجابة المفيدة.</em>",contactLocation:"دمياط، مصر · عن بُعد، هجين، أو من مقر العمل",startConversation:"لنبدأ الحديث",copyEmail:"نسخ البريد",copied:"تم نسخ البريد الإلكتروني.",copyManual:"النسخ التلقائي غير متاح. حدد العنوان وانسخه:",emailLabel:"البريد الإلكتروني",copyright:"© 2026 عصام حراز",footerNote:"السؤال أولاً. والدليل دائماً.",backTop:"العودة للأعلى ↑",
+      pageIndex:"أقسام الصفحة",indexWork:"الأعمال",indexSkills:"المهارات",indexAbout:"عني",indexContact:"تواصل",closePreview:"إغلاق المعاينة",close:"إغلاق",lightboxNote:"صورة أصلية للمشروع · اضغط Escape للإغلاق",expand:"تكبير الصورة",dashboardChoice:"اختيار المعاينة",originalScreenshot:"صورة أصلية",source:"بيانات Kaggle",assisted:"بمساعدة الذكاء الاصطناعي",caseDetails:"النتائج والتوصية العملية",toolDetails:"وظائف الأداة وملاحظات مهمة",recommendation:"التوصية العملية",important:"معلومة مهمة",readCase:"دراسة الحالة الكاملة ↗",exploreTool:"استكشاف الأداة ↗",repository:"الكود المصدري ↗",imageError:"تعذر تحميل الصورة. افتح صفحة المشروع للاطلاع على المعاينة الأصلية.",
+      overviewTitle:"الملف المختصر في دقيقة",overviewRole:"محلل بيانات.<br><em>وأطوّر أدوات عملية.</em>",overviewText:"عصام حراز · دمياط، مصر. أبحث عن فرص التدريب والوظائف التأسيسية في تحليل البيانات، عن بُعد أو بنظام هجين أو من مقر العمل.",
+      overviewData:"ثلاث دراسات تحليلية متكاملة",overviewDataText:"1,470 سجل موظف · 21,350 طلب مبيعات · 25,000 شحنة. باستخدام SQL وPower BI وDAX وExcel، مع النتائج واللوحات ومستودعات الكود.",
+      overviewTools:"أداتان لسطح مكتب ويندوز",overviewToolsText:"AutoDeploy 1.1 وUnattendBuilder. بُنيتا بمساعدة الذكاء الاصطناعي ولهما صفحات عرض تفاعلية.",overviewEducation:"التعليم والتعلّم الحالي",overviewEducationText:"بكالوريوس التربية، جامعة دمياط · يوليو 2026. أتوسع في Pandas وPolars وNumPy.",print:"طباعة الملف",viewWork:"استعراض المشاريع ↗",
+      searchTitle:"اعثر على ما يهمك.",searchPlaceholder:"مشروع، مهارة، أو إجراء…",searchLabel:"البحث في المشاريع والأقسام والإجراءات",searchResults:"نتائج البحث",searchHint:"↑ ↓ للتنقل · Enter للفتح · Esc للإغلاق · Ctrl / ⌘ K للبحث",noResults:"لا توجد نتائج. جرّب SQL أو Excel أو ويندوز أو السيرة الذاتية.",action:"إجراء",section:"قسم",project:"مشروع",themeAction:"تغيير الثيم",languageAction:"Switch to English",overviewKeywords:"توظيف مسؤول توظيف سيرة ذاتية نبذة ملخص",errorLabel:"مسار غير متوقع",errorTitle:"هذه الصفحة ليست في الفهرس.",errorText:"ربما تغيّر العنوان. ما زال بإمكانك استعراض المشاريع والملف الشخصي وطرق التواصل.",errorHome:"العودة إلى معرض الأعمال ↗",errorWork:"استعراض الأعمال المختارة ↗",
+      domains:["تحليل الموارد البشرية","عمليات التجزئة والمبيعات","سلاسل الإمداد","أتمتة ويندوز","إعداد ويندوز"],captions:["وراء كل نسبة، أشخاص.","ما الذي يحرك المبيعات؟","عندما يغيّر الطقس خطة التسليم.","بداية جديدة، بمهام يدوية أقل.","إعدادات واضحة، قبل تثبيت النظام."],
+      metricLabels:["ترك العمل مع الساعات الإضافية، مقابل 10% بدونها","إيرادات مبيعات تم تحليلها عبر 21,350 طلباً","شحنة، من البيانات الخام إلى لوحة Excel","الإصدار الحالي من AutoDeploy","قسماً للإعدادات مع شروحات"],themeLight:"التبديل إلى الوضع الفاتح",themeDark:"التبديل إلى الوضع الداكن"
+    }
   };
-
-  const CFG = Object.assign({}, DEFAULT_CFG, window.SITE_CONFIG || {});
-  const REDUCED_MOTION =
-    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  const STORAGE_LANG_KEY = "esam_portfolio_lang";
-  const STORAGE_THEME_KEY = "esam_ds_theme_v1";
-
-  let currentLang = "en";
-  let currentTheme = "dark";
-  let isWiping = false;
-  const activeDashTabs = {};
-
-  // Enable progressive enhancements in CSS only when JS is active
-  document.documentElement.classList.add("pf-js-ready");
-
-  /* --------------------------------------------------------------------------
-     2. HELPERS (ESCAPING & EMOJI SANITIZATION)
-     -------------------------------------------------------------------------- */
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;");
-  }
-
-  function stripLeadingSymbols(str) {
-    return String(str || "")
-      .replace(/^[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F\s]+/gu, "")
-      .trim();
-  }
-
-  function getFileNameFromUrl(url) {
-    try {
-      const clean = String(url).split("?")[0].split("#")[0];
-      const parts = clean.split("/");
-      return parts[parts.length - 1] || "dashboard.webp";
-    } catch (_) {
-      return "dashboard.webp";
+  const text=()=>copy[lang],uiSource=key=>(store[lang]||store.en)[key]||"",projectText=p=>p[lang]||p.en;
+  const localImages={"hr-analytics":["hr-powerbi.webp","hr-excel.webp"],"pizza-sales":["pizza-powerbi.webp","pizza-excel.webp"],"supply-chain":["supply-chain.webp"]};
+  const projects=store.projects.map((p,i)=>({...p,kind:"data",index:i,dashboards:p.dashboards.map((d,j)=>({...d,imgUrl:"./assets/work/"+localImages[p.id][j]}))}));
+  projects.push(
+    {
+      id:"autodeploy",kind:"tools",index:3,tags:["Python","PyQt6"],repoUrl:"https://github.com/Esam-Haraz/AutoDeploy",caseStudyUrl:"https://esam-haraz.github.io/Desktop-Tools/assets/projects/autodeploy/",dashboards:[{label:"AutoDeploy 1.1",imgUrl:"./assets/work/autodeploy.webp"}],
+      en:{title:"AutoDeploy 1.1",navTitle:"AutoDeploy",summary:"A standalone Python/PyQt6 utility for silent software installations, AppData backups and shortcut restoration after a fresh Windows setup.",kpis:[{val:"1.1",lbl:"Current version"},{val:"Python",lbl:"Application language"},{val:"PyQt6",lbl:"Desktop interface"}],insights:["Automates silent software installations after a fresh Windows setup.","Backs up AppData and restores shortcuts.","An independent desktop application, presented with an interactive browser demo."],recommendation:"The website demo is a simulation. Actual installations and backups happen in the downloaded Windows application, not in your browser."},
+      ar:{title:"AutoDeploy 1.1",navTitle:"AutoDeploy",summary:"أداة مستقلة بلغة Python وواجهة PyQt6 لأتمتة التثبيت الصامت للبرامج، والنسخ الاحتياطي لـAppData، واستعادة الاختصارات بعد إعداد ويندوز من جديد.",kpis:[{val:"1.1",lbl:"الإصدار الحالي"},{val:"Python",lbl:"لغة التطبيق"},{val:"PyQt6",lbl:"واجهة سطح المكتب"}],insights:["أتمتة التثبيت الصامت للبرامج بعد إعداد ويندوز من جديد.","نسخ AppData احتياطياً واستعادة الاختصارات.","تطبيق مستقل لسطح المكتب، مع عرض تفاعلي في صفحة المشروع."],recommendation:"العرض التفاعلي في الموقع محاكاة فقط. تثبيت البرامج والنسخ الاحتياطي الفعلي يتمان داخل تطبيق ويندوز، وليس في المتصفح."}
+    },
+    {
+      id:"unattendbuilder",kind:"tools",index:4,tags:["Windows 10/11","XML","Ventoy"],repoUrl:"https://github.com/Esam-Haraz/UnattendBuilder",caseStudyUrl:"https://esam-haraz.github.io/Desktop-Tools/assets/projects/unattendbuilder/",dashboards:[{label:"UnattendBuilder",imgUrl:"./assets/work/unattendbuilder.webp"}],
+      en:{title:"UnattendBuilder",navTitle:"UnattendBuilder",summary:"Prepare Windows 10/11 answer files through 16 explained sections, preview and validate the XML, save portable profiles, and apply configurations to Ventoy USB.",kpis:[{val:"16",lbl:"Configuration sections"},{val:"10 / 11",lbl:"Windows versions"},{val:"EN / AR",lbl:"Bilingual interface"}],insights:["Preview and validate autounattend.xml before exporting.","Save portable configuration profiles and use English or Arabic RTL.","Integrate directly with Ventoy USB, backing up an existing Ventoy configuration."],recommendation:"Disk selection and partitioning remain manual during Windows Setup. Security-affecting options carry warnings; disabling protections is not automatically safe."},
+      ar:{title:"UnattendBuilder",navTitle:"UnattendBuilder",summary:"إعداد ملفات الإجابة لويندوز 10 و11 من خلال 16 قسماً مشروحاً، مع معاينة XML والتحقق منه، وحفظ ملفات إعدادات محمولة وتطبيقها على Ventoy USB.",kpis:[{val:"16",lbl:"قسماً للإعدادات"},{val:"10 / 11",lbl:"إصدارات ويندوز"},{val:"EN / AR",lbl:"واجهة ثنائية اللغة"}],insights:["معاينة autounattend.xml والتحقق منه قبل التصدير.","حفظ ملفات إعدادات محمولة والعمل بالعربية RTL أو الإنجليزية.","تكامل مباشر مع Ventoy USB مع نسخ الإعداد الحالي احتياطياً."],recommendation:"اختيار الأقراص وتقسيمها يظلان يدويين أثناء تثبيت ويندوز. الخيارات المؤثرة على الأمان تحمل تحذيرات؛ وتعطيل وسائل الحماية ليس آمناً تلقائياً."}
     }
+  );
+  const metrics=["31%","$817.86K","25,000","1.1","16"],proofs=[[2,0],[0,1],[2,1],[3,4]];
+  function hydrate(){$$("[data-cfg-href]").forEach(el=>{if(cfg[el.dataset.cfgHref])el.href=cfg[el.dataset.cfgHref];});}
+  function setTheme(theme,persist=true){
+    root.dataset.theme=theme==="light"?"light":"dark";const dark=root.dataset.theme==="dark";
+    $$("[data-pf-theme-toggle]").forEach(b=>{b.setAttribute("aria-pressed",String(dark));b.setAttribute("aria-label",dark?text().themeLight:text().themeDark);});
+    const meta=$('meta[name="theme-color"]');if(meta)meta.content=getComputedStyle(root).getPropertyValue("--bg-paper").trim();if(persist)try{localStorage.setItem("esam_ds_theme_v1",root.dataset.theme);}catch(_){}
   }
-
-  /* --------------------------------------------------------------------------
-     3. THEME MANAGEMENT (DARK DEFAULT, RESPECTING SAVED USER PREFERENCE)
-     -------------------------------------------------------------------------- */
-  function initTheme() {
-    let saved = null;
-    try {
-      saved = localStorage.getItem(STORAGE_THEME_KEY);
-    } catch (_) {}
-
-    currentTheme = saved === "light" || saved === "dark" ? saved : "dark";
-    applyTheme(currentTheme, false);
+  function applyLanguage(next,persist=true){
+    resetMotion();lang=next==="ar"?"ar":"en";root.lang=lang;root.dir=lang==="ar"?"rtl":"ltr";const t=text();
+    $$("[data-copy]").forEach(el=>{if(typeof t[el.dataset.copy]==="string")el.textContent=t[el.dataset.copy];});
+    $$("[data-copy-html]").forEach(el=>{if(typeof t[el.dataset.copyHtml]==="string")el.innerHTML=t[el.dataset.copyHtml];});
+    $$("[data-copy-aria]").forEach(el=>{if(t[el.dataset.copyAria])el.setAttribute("aria-label",t[el.dataset.copyAria]);});
+    $$("[data-source]").forEach(el=>el.textContent=uiSource(el.dataset.source));$$("[data-pf-lang-toggle]").forEach(el=>{el.textContent=lang==="ar"?"EN":"عربي";el.setAttribute("aria-label",lang==="ar"?"Switch to English":"التبديل إلى العربية");});
+    if(persist)try{localStorage.setItem("esam_ds_lang_v1",lang);localStorage.setItem("esam_portfolio_lang",lang);}catch(_){}
+    if(isHome){renderProjects();renderPreview();renderSkillTabs();renderSkill();applyFilter(filter,false);observeHeadings();}setTheme(root.dataset.theme,false);hydrate();scheduleProgress();
   }
-
-  function applyTheme(theme, persist) {
-    currentTheme = theme === "light" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", currentTheme);
-
-    if (persist) {
-      try {
-        localStorage.setItem(STORAGE_THEME_KEY, currentTheme);
-      } catch (_) {}
-    }
-
-    const isDark = currentTheme === "dark";
-    document.querySelectorAll("[data-pf-theme-toggle]").forEach((btn) => {
-      btn.setAttribute("aria-pressed", String(isDark));
-      const lbl = btn.querySelector("[data-theme-label]");
-      if (lbl) {
-        lbl.textContent =
-          currentLang === "ar"
-            ? isDark
-              ? "فاتح"
-              : "داكن"
-            : isDark
-              ? "Light"
-              : "Dark";
-      }
-      btn.setAttribute(
-        "aria-label",
-        currentLang === "ar"
-          ? isDark
-            ? "التبديل إلى الوضع الفاتح"
-            : "التبديل إلى الوضع الداكن"
-          : isDark
-            ? "Switch to light mode"
-            : "Switch to dark mode"
-      );
-    });
+  async function changeLanguage(button){
+    if(wiping)return;const next=lang==="ar"?"en":"ar",curtain=$("#pf-language-wipe");
+    if(motion.matches||saving||!curtain||!curtain.animate){applyLanguage(next);return;}wiping=true;
+    const r=button?.getBoundingClientRect()||{left:innerWidth/2,top:0,width:0,height:0},x=Math.round((r.left+r.width/2)/innerWidth*100),y=Math.round((r.top+r.height/2)/innerHeight*100);$("span",curtain).textContent=next==="ar"?"عصام حراز":"Esam Haraz";
+    try{
+      const expand=curtain.animate([{clipPath:`circle(0% at ${x}% ${y}%)`},{clipPath:`circle(150% at ${x}% ${y}%)`}],{duration:320,easing:"cubic-bezier(.76,0,.24,1)",fill:"forwards"});await expand.finished;applyLanguage(next);
+      const collapse=curtain.animate([{clipPath:`circle(150% at ${100-x}% 100%)`},{clipPath:`circle(0% at ${100-x}% 100%)`}],{duration:350,delay:40,easing:"cubic-bezier(.76,0,.24,1)",fill:"forwards"});await collapse.finished;expand.cancel();collapse.cancel();
+    }catch(_){applyLanguage(next);}finally{curtain.getAnimations().forEach(a=>a.cancel());wiping=false;}
   }
-
-  function toggleTheme() {
-    applyTheme(currentTheme === "dark" ? "light" : "dark", true);
+  function dashboardLabel(d){return lang==="ar"&&d.label==="Excel Dashboard"?"لوحة Excel":d.label;}
+  function imageAlt(p,d){return `${projectText(p).title} — ${dashboardLabel(d)} — ${text().originalScreenshot}`;}
+  function renderProjects(){
+    const stack=$("#pf-cases-stack");if(!stack)return;const t=text();
+    stack.innerHTML=projects.map(p=>{
+      const data=projectText(p),selected=dashTabs.get(p.id)||0,dash=p.dashboards[selected];
+      return `<article class="pf-project" id="case-${p.id}" data-kind="${p.kind}" aria-labelledby="title-${p.id}">
+        <span class="pf-project-num" aria-hidden="true">${String(p.index+1).padStart(2,"0")}</span>
+        <div class="pf-project-body"><p class="pf-label">${esc(t.domains[p.index])}</p><h3 id="title-${p.id}">${esc(data.title)}</h3><p class="pf-project-summary">${esc(data.summary)}</p>
+          <div class="pf-project-tools">${p.tags.map(tag=>`<span class="pf-tool-chip"><bdi>${esc(tag)}</bdi></span>`).join("")}</div><div class="pf-project-metric"><strong>${metrics[p.index]}</strong><span>${esc(t.metricLabels[p.index])}</span></div>
+          <div class="pf-actions"><a class="pf-btn pf-btn-primary" href="${esc(p.caseStudyUrl)}">${esc(p.kind==="data"?t.readCase:t.exploreTool)}</a><a class="pf-btn" href="${esc(p.repoUrl)}" target="_blank" rel="noopener noreferrer">${esc(t.repository)}</a></div>
+        </div>
+        <div class="pf-project-visual"><div class="pf-frame"><div class="pf-frame-top"><span class="pf-window-dots" aria-hidden="true"><i></i><i></i><i></i></span><div class="pf-dash-tabs" role="tablist" aria-label="${esc(t.dashboardChoice)}">
+          ${p.dashboards.map((d,i)=>`<button class="pf-dash-tab" type="button" id="tab-${p.id}-${i}" role="tab" aria-controls="panel-${p.id}" aria-selected="${i===selected}" tabindex="${i===selected?0:-1}" data-dash-project="${p.id}" data-dash-index="${i}">${esc(dashboardLabel(d))}</button>`).join("")}</div></div>
+          <div id="panel-${p.id}" role="tabpanel" aria-labelledby="tab-${p.id}-${selected}"><button type="button" class="pf-dash-trigger" data-lightbox="${p.id}" aria-label="${esc(t.expand+": "+data.title)}"><img id="pf-img-${p.id}" src="${dash.imgUrl}" alt="${esc(imageAlt(p,dash))}" width="1280" height="720" loading="lazy"><span class="pf-zoom" aria-hidden="true">${esc(t.expand)} ↗</span></button></div>
+        </div><div class="pf-image-caption"><span>${esc(t.originalScreenshot)}</span><span>${esc(p.kind==="data"?t.source:t.assisted)}</span></div></div>
+        <details class="pf-case-details" data-case-detail="${p.id}" ${openCases.has(p.id)?"open":""}><summary>${esc(p.kind==="data"?t.caseDetails:t.toolDetails)}</summary><div class="pf-detail-body"><div><div class="pf-kpis">${data.kpis.map(k=>`<div><strong>${esc(k.val)}</strong><span>${esc(k.lbl)}</span></div>`).join("")}</div><ul class="pf-insights">${data.insights.map(i=>`<li>${esc(i)}</li>`).join("")}</ul></div><div class="pf-rec"><strong>${esc(p.kind==="data"?t.recommendation:t.important)}</strong><p>${esc(data.recommendation)}</p></div></div></details>
+      </article>`;
+    }).join("");
+    $$("[data-case-detail]",stack).forEach(d=>d.addEventListener("toggle",()=>{if(d.open)openCases.add(d.dataset.caseDetail);else openCases.delete(d.dataset.caseDetail);scheduleProgress();}));
+    $$(".pf-dash-trigger img",stack).forEach(img=>img.addEventListener("error",()=>{img.alt=t.imageError;const trigger=img.closest("button");if(trigger){trigger.disabled=true;$(".pf-zoom",trigger)?.remove();}},{once:true}));
   }
-
-  /* --------------------------------------------------------------------------
-     4. HEADER SCROLL STATE & MOBILE DRAWER
-     -------------------------------------------------------------------------- */
-  function setupHeaderAndDrawer() {
-    const header = document.getElementById("pf-header");
-    const menuBtn = document.getElementById("pf-menu-btn");
-    const drawer = document.getElementById("pf-mobile-drawer");
-
-    function updateScrollState() {
-      const y = window.scrollY || document.documentElement.scrollTop || 0;
-      if (header) {
-        header.classList.toggle("is-scrolled", y > 24);
-      }
-      const docEl = document.documentElement;
-      const maxScroll = Math.max(docEl.scrollHeight - window.innerHeight, 1);
-      const progress = Math.min(Math.max(y / maxScroll, 0), 1);
-      docEl.style.setProperty("--scroll-progress", progress.toFixed(4));
-    }
-
-    window.addEventListener("scroll", updateScrollState, { passive: true });
-    window.addEventListener("resize", updateScrollState, { passive: true });
-    updateScrollState();
-
-    if (!menuBtn || !drawer) return;
-
-    function setDrawerOpen(open) {
-      drawer.classList.toggle("is-open", open);
-      menuBtn.setAttribute("aria-expanded", String(open));
-      menuBtn.setAttribute(
-        "aria-label",
-        currentLang === "ar"
-          ? open
-            ? "إغلاق قائمة التنقل"
-            : "فتح قائمة التنقل"
-          : open
-            ? "Close navigation menu"
-            : "Open navigation menu"
-      );
-    }
-
-    menuBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const willOpen = !drawer.classList.contains("is-open");
-      setDrawerOpen(willOpen);
-    });
-
-    drawer.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => setDrawerOpen(false));
-    });
-
-    document.addEventListener("click", (e) => {
-      if (
-        drawer.classList.contains("is-open") &&
-        !drawer.contains(e.target) &&
-        !menuBtn.contains(e.target)
-      ) {
-        setDrawerOpen(false);
-      }
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && drawer.classList.contains("is-open")) {
-        setDrawerOpen(false);
-        menuBtn.focus();
-      }
-    });
+  function applyFilter(next,announce=true){
+    filter=["all","data","tools"].includes(next)?next:"all";$$("[data-filter]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.filter===filter)));
+    let count=0;$$(".pf-project").forEach(card=>{card.hidden=filter!=="all"&&card.dataset.kind!==filter;if(!card.hidden)count++;});const label=$("#pf-work-count");if(label){if(!announce)label.setAttribute("aria-live","off");label.textContent=`${String(count).padStart(2,"0")} ${text().projectCount}`;if(!announce)label.setAttribute("aria-live","polite");}scheduleProgress();
   }
-
-  /* --------------------------------------------------------------------------
-     5. LINE-BY-LINE READING-DIRECTION HEADING REVEAL (H1 & H2)
-     -------------------------------------------------------------------------- */
-  function setupHeadingReveals() {
-    const headings = Array.from(document.querySelectorAll(".pf-reveal-heading"));
-    if (headings.length === 0) return;
-
-    if (REDUCED_MOTION || typeof IntersectionObserver === "undefined") {
-      headings.forEach((h) => h.classList.add("is-revealed"));
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-revealed");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.15 }
-    );
-
-    headings.forEach((h) => observer.observe(h));
+  function renderPreview(){
+    const chooser=$("#pf-viewer-select");if(!chooser)return;chooser.innerHTML=projects.map(p=>`<button type="button" data-preview="${p.index}" aria-pressed="${preview===p.index}" aria-label="${esc(text().previewChoice+": "+projectText(p).title)}">${String(p.index+1).padStart(2,"0")}</button>`).join("");setPreview(preview);
   }
-
-  /* --------------------------------------------------------------------------
-     6. HERO NUMBERS-FIRST HORIZONTAL BAR CHART (0-100% FIXED SCALE)
-     -------------------------------------------------------------------------- */
-  function setupHeroBarsAnimation() {
-    const container = document.getElementById("pf-hero-bars");
-    if (!container) return;
-
-    if (REDUCED_MOTION || typeof IntersectionObserver === "undefined") {
-      container.classList.add("is-visible");
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.15 }
-    );
-
-    observer.observe(container);
+  function setPreview(index){
+    preview=Math.max(0,Math.min(projects.length-1,index));const p=projects[preview],img=$("#pf-viewer-image");if(!img)return;img.src=p.dashboards[0].imgUrl;img.alt=imageAlt(p,p.dashboards[0]);$("#pf-viewer-count").textContent=`${String(preview+1).padStart(2,"0")} / 05`;$("#pf-viewer-title").textContent=text().captions[preview];$("#pf-viewer-domain").textContent=text().domains[preview];
+    const link=$("#pf-viewer-link");link.href="#case-"+p.id;link.dataset.projectJump=p.id;link.setAttribute("aria-label",text().viewProject+": "+projectText(p).title);$$("[data-preview]").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.preview)===preview)));
   }
-
-  function renderHeroBars(lang) {
-    const container = document.getElementById("pf-hero-bars");
-    if (!container) return;
-
-    const isAr = lang === "ar";
-    const cards = [
-      {
-        href: "#case-hr-analytics",
-        title: isAr ? "التسرب الوظيفي مع العمل الإضافي" : "HR Overtime Attrition",
-        ariaLabel: isAr
-          ? "الانتقال إلى دراسة حالة الموارد البشرية: 31% عمل إضافي مقابل 10% بدون عمل إضافي"
-          : "Jump to HR Attrition case study: 31% overtime vs 10% no overtime",
-        rows: [
-          { label: isAr ? "عمل إضافي" : "Overtime", pct: 31, valueText: "31%", muted: false },
-          { label: isAr ? "بدون إضافي" : "No overtime", pct: 10, valueText: "10%", muted: true }
-        ],
-        caption: isAr
-          ? "3x تسرب وظيفي (31% مقابل 10%) في 1,470 موظفاً"
-          : "3x attrition (31% vs 10%) across 1,470 employees"
-      },
-      {
-        href: "#case-supply-chain",
-        title: isAr ? "تأخر الشحنات حسب الطقس" : "Supply Chain Weather Delays",
-        ariaLabel: isAr
-          ? "الانتقال إلى دراسة حالة سلاسل الإمداد: 41.45% طقس عاصف مقابل 16.02% طقس بارد"
-          : "Jump to Supply Chain case study: 41.45% stormy weather vs 16.02% cold weather",
-        rows: [
-          { label: isAr ? "طقس عاصف" : "Stormy weather", pct: 41.45, valueText: "41.45%", muted: false },
-          { label: isAr ? "طقس بارد" : "Cold weather", pct: 16.02, valueText: "16.02%", muted: true }
-        ],
-        caption: isAr
-          ? "25,000 شحنة • إجمالي التأخير 26.68%"
-          : "25,000 shipments • 26.68% overall delay rate"
-      },
-      {
-        href: "#case-pizza-sales",
-        title: isAr ? "إيرادات مبيعات 2015" : "2015 Retail Revenue",
-        ariaLabel: isAr
-          ? "الانتقال إلى دراسة حالة مبيعات البيتزا: $817.86K عبر 21,350 طلباً"
-          : "Jump to Pizza Sales case study: $817.86K revenue across 21,350 orders",
-        bigValue: "$817.86K",
-        subValue: isAr
-          ? "21,350 طلباً • متوسط الطلب $38.31"
-          : "21,350 orders • $38.31 avg order value",
-        caption: isAr
-          ? "الجمعة والخميس أعلى أيام الذروة الأسبوعية"
-          : "Fridays and Thursdays lead weekly order volume"
-      }
+  function selectDashboard(id,index){
+    const p=projects.find(p=>p.id===id);if(!p||!p.dashboards[index])return;dashTabs.set(id,index);const card=$("#case-"+id),d=p.dashboards[index],img=$("#pf-img-"+id);
+    $$(".pf-dash-tab",card).forEach(b=>{const active=Number(b.dataset.dashIndex)===index;b.setAttribute("aria-selected",String(active));b.tabIndex=active?0:-1;});$("#panel-"+id).setAttribute("aria-labelledby",`tab-${id}-${index}`);$(".pf-dash-trigger",card).disabled=false;if(img){img.src=d.imgUrl;img.alt=imageAlt(p,d);}
+  }
+  function jumpProject(id,details=false){
+    if(!isHome){location.href="./#case-"+id;return;}applyFilter("all");const card=$("#case-"+id);if(!card)return;if(details){const d=$("details",card);if(d)d.open=true;}
+    card.scrollIntoView({behavior:motion.matches?"instant":"smooth",block:"start"});history.replaceState(null,"","#case-"+id);const heading=$("h3",card);if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}
+  }
+  function renderSkillTabs(){
+    const tabs=$("#pf-skill-tabs");if(!tabs)return;tabs.innerHTML=text().skillLabels.map((label,i)=>`<button type="button" role="tab" id="pf-skill-${i}" aria-controls="pf-skill-panel" aria-selected="${skill===i}" tabindex="${skill===i?0:-1}" data-skill="${i}"><span>${esc(label)}</span><span aria-hidden="true">↗</span></button>`).join("");
+    const block=document.createElement("div");block.className="pf-print-skills";block.style.display="none";block.style.gap=".7rem";block.innerHTML=uiSource("skills").map(group=>`<div><h3>${esc(group.category)}</h3><p>${group.items.map(esc).join(" · ")}</p></div>`).join("");$(".pf-print-skills")?.remove();$(".pf-skills-layout").append(block);
+  }
+  function renderSkill(){
+    const panel=$("#pf-skill-panel");if(!panel)return;const group=uiSource("skills")[skill],t=text();$$("[data-skill]").forEach(b=>{const active=Number(b.dataset.skill)===skill;b.setAttribute("aria-selected",String(active));b.tabIndex=active?0:-1;});panel.setAttribute("aria-labelledby","pf-skill-"+skill);
+    panel.innerHTML=`<span class="pf-label">${String(skill+1).padStart(2,"0")} / 04</span><h3>${esc(group.category)}</h3><ul>${group.items.map(i=>`<li>${esc(i)}</li>`).join("")}</ul><span class="pf-label pf-proof-label">${esc(t.proof)}</span><div class="pf-proof-links">${proofs[skill].map(i=>`<a class="pf-btn" href="#case-${projects[i].id}" data-project-jump="${projects[i].id}" data-open-details>${esc(projectText(projects[i]).navTitle)} ↗</a>`).join("")}</div>`;
+  }
+  function openLightbox(id){
+    const p=projects.find(p=>p.id===id),dialog=$("#pf-lightbox");if(!p||!dialog)return;const d=p.dashboards[dashTabs.get(id)||0];$("#pf-lightbox-title").textContent=projectText(p).title+" — "+dashboardLabel(d);const img=$("#pf-lightbox-img");img.src=d.imgUrl;img.alt=imageAlt(p,d);dialog.showModal();document.body.style.overflow="hidden";$("[data-close-lightbox]").focus();
+  }
+  function closeDialog(){$("#pf-dialog")?.close();}
+  function openDialog(mode,trigger){
+    const dialog=$("#pf-dialog");if(!dialog)return;if(dialog.open)dialog.close();dialogMode=mode;dialogTrigger=trigger||document.activeElement;$("#pf-dialog-title").textContent=mode==="overview"?text().overviewTitle:mode==="copy"?text().copyEmail:text().searchTitle;
+    if(mode==="overview")renderOverview();if(mode==="commands")renderSearch();if(mode==="copy")$("#pf-dialog-body").innerHTML=`<p class="pf-overview-copy">${esc(text().copyManual)}</p><label for="pf-copy-address" class="pf-sr">${esc(text().emailLabel)}</label><input class="pf-command-input" id="pf-copy-address" type="text" readonly value="${esc(cfg.EMAIL)}" dir="ltr">`;
+    dialog.showModal();document.body.style.overflow="hidden";if(mode==="commands")$("#pf-command-query").focus();else if(mode==="copy"){$("#pf-copy-address").focus();$("#pf-copy-address").select();}else $("[data-close-dialog]").focus();
+  }
+  function renderOverview(){
+    const t=text();$("#pf-dialog-body").innerHTML=`<p class="pf-overview-role">${t.overviewRole}</p><p class="pf-overview-copy">${esc(t.overviewText)}</p><ul class="pf-overview-list"><li><strong>${esc(t.overviewData)}</strong><span>${esc(t.overviewDataText)}</span></li><li><strong>${esc(t.overviewTools)}</strong><span>${esc(t.overviewToolsText)}</span></li><li><strong>${esc(t.overviewEducation)}</strong><span>${esc(t.overviewEducationText)}</span></li></ul><div class="pf-overview-actions"><a class="pf-btn pf-btn-primary" href="${esc(cfg.CV_URL)}" target="_blank" rel="noopener noreferrer">${esc(t.cv)}</a><a class="pf-btn" href="${home}#projects" data-dialog-jump="projects">${esc(t.viewWork)}</a><button type="button" class="pf-btn" data-print>${esc(t.print)}</button></div>`;
+  }
+  const normalize=value=>String(value).normalize("NFKD").replace(/[\u0300-\u036f\u064b-\u065f]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").toLowerCase().trim();
+  function commands(){
+    const t=text();return [
+      {title:t.overviewTitle,category:t.action,words:t.overviewKeywords+" recruiter summary resume",run:()=>openDialog("overview",dialogTrigger)},
+      ...[["projects",t.indexWork],["skills",t.indexSkills],["about",t.indexAbout],["contact",t.indexContact]].map(([id,title])=>({title,category:t.section,words:id,run:()=>{if(isHome)location.hash=id;else location.href="./#"+id;}})),
+      ...t.skillLabels.map((title,index)=>({title,category:t.section,words:[title,...uiSource("skills")[index].items].join(" "),run:()=>{if(!isHome){location.href="./#skills";return;}skill=index;renderSkill();location.hash="skills";$("#pf-skill-"+index)?.focus({preventScroll:true});}})),
+      ...projects.map(p=>({title:projectText(p).title,category:t.project,words:[p.id,...p.tags,p.en.title,p.ar.title,p.en.summary,p.ar.summary,t.domains[p.index]].join(" "),run:()=>jumpProject(p.id,true)})),
+      {title:t.cv,category:t.action,words:"cv resume résumé pdf سيرة ذاتية",url:cfg.CV_URL},
+      {title:t.copyEmail,category:t.action,words:"email mail contact بريد تواصل",run:copyEmail},
+      {title:t.themeAction,category:t.action,words:"dark light appearance ثيم داكن فاتح مظهر",run:()=>setTheme(root.dataset.theme==="dark"?"light":"dark")},
+      {title:t.languageAction,category:t.action,words:"language english arabic لغة عربي انجليزي",run:()=>changeLanguage(dialogTrigger)}
     ];
-
-    const cardsHtml = cards
-      .map((card) => {
-        if (card.rows) {
-          const rowsHtml = card.rows
-            .map(
-              (r) => `
-              <div class="pf-hbar-row">
-                <div class="pf-hbar-meta">
-                  <span class="pf-hbar-lbl">${escapeHtml(r.label)}</span>
-                  <span class="pf-hbar-val">${escapeHtml(r.valueText)}</span>
-                </div>
-                <div class="pf-hbar-track" aria-hidden="true">
-                  <div class="pf-hbar-fill ${r.muted ? "is-muted" : ""}" style="--pct: ${r.pct};"></div>
-                </div>
-              </div>
-            `
-            )
-            .join("");
-
-          return `
-            <a href="${escapeHtml(card.href)}" class="pf-hbar-card" aria-label="${escapeHtml(card.ariaLabel)}">
-              <div class="pf-hbar-head">
-                <span class="pf-hbar-title">${escapeHtml(card.title)}</span>
-                <span class="pf-hbar-arrow" aria-hidden="true">↓</span>
-              </div>
-              <div class="pf-hbar-rows">${rowsHtml}</div>
-              <span class="pf-hbar-caption">${escapeHtml(card.caption)}</span>
-            </a>
-          `;
-        }
-
-        return `
-          <a href="${escapeHtml(card.href)}" class="pf-hbar-card" aria-label="${escapeHtml(card.ariaLabel)}">
-            <div class="pf-hbar-head">
-              <span class="pf-hbar-title">${escapeHtml(card.title)}</span>
-              <span class="pf-hbar-arrow" aria-hidden="true">↓</span>
-            </div>
-            <div>
-              <div class="pf-hbar-big">${escapeHtml(card.bigValue)}</div>
-              <div class="pf-hbar-sub">${escapeHtml(card.subValue)}</div>
-            </div>
-            <span class="pf-hbar-caption">${escapeHtml(card.caption)}</span>
-          </a>
-        `;
-      })
-      .join("");
-
-    // Visually hidden accessible data table for screen readers
-    const srTableHtml = `
-      <div class="ds-sr-only">
-        <table>
-          <caption>${isAr ? "ملخص مؤشرات دراسات الحالة الثلاث" : "Summary metrics across the three analytics case studies"}</caption>
-          <thead>
-            <tr>
-              <th>${isAr ? "دراسة الحالة" : "Case Study"}</th>
-              <th>${isAr ? "المقياس" : "Metric"}</th>
-              <th>${isAr ? "القيمة" : "Value"}</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>IBM HR Analytics</td><td>${isAr ? "تسرب العمل الإضافي مقابل بدون إضافي" : "Overtime vs Non-Overtime Attrition"}</td><td>31% vs 10% (1,470 employees)</td></tr>
-            <tr><td>Supply Chain Deliveries</td><td>${isAr ? "تأخير الطقس العاصف مقابل البارد" : "Stormy vs Cold Weather Delay Rate"}</td><td>41.45% vs 16.02% (25,000 shipments)</td></tr>
-            <tr><td>Pizza Sales 2015</td><td>${isAr ? "إجمالي الإيرادات والطلبات" : "Total Revenue and Orders"}</td><td>$817.86K across 21,350 orders ($38.31 AOV)</td></tr>
-          </tbody>
-        </table>
-      </div>
-    `;
-
-    container.innerHTML = cardsHtml + srTableHtml;
   }
-
-  /* --------------------------------------------------------------------------
-     7. STACKED CASE STUDIES, DASHBOARD TABS & IMAGE FALLBACK
-     -------------------------------------------------------------------------- */
-  function attachDashboardImgFallback(imgEl, backupUrl) {
-    if (!imgEl) return;
-
-    function showPlaceholder() {
-      const fileName =
-        imgEl.getAttribute("data-asset-name") ||
-        getFileNameFromUrl(imgEl.getAttribute("src"));
-      const box = document.createElement("div");
-      box.className = "ds-img-missing";
-      box.setAttribute("role", "img");
-      box.setAttribute("aria-label", fileName);
-      box.innerHTML = `
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <rect x="3" y="3" width="18" height="18" rx="3"></rect>
-          <path d="M8 15v-4M12 15V9M16 15v-6"></path>
-        </svg>
-        <code>${escapeHtml(fileName)}</code>
-      `;
-      const parentBtn = imgEl.closest(".pf-dash-trigger");
-      if (parentBtn) {
-        const zoomHint = parentBtn.querySelector(".pf-zoom-hint");
-        if (zoomHint) zoomHint.remove();
-        parentBtn.disabled = true;
-        parentBtn.style.cursor = "default";
-      }
-      imgEl.replaceWith(box);
-    }
-
-    imgEl.addEventListener("error", function onErr() {
-      if (!imgEl.dataset.triedBackup && backupUrl && imgEl.src !== backupUrl) {
-        imgEl.dataset.triedBackup = "1";
-        imgEl.src = backupUrl;
-        return;
-      }
-      imgEl.removeEventListener("error", onErr);
-      showPlaceholder();
-    });
+  function renderSearch(){
+    const t=text(),body=$("#pf-dialog-body");body.innerHTML=`<label for="pf-command-query" class="pf-sr">${esc(t.searchLabel)}</label><input id="pf-command-query" class="pf-command-input" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="pf-command-results" autocomplete="off" spellcheck="false" placeholder="${esc(t.searchPlaceholder)}"><div id="pf-command-results" class="pf-command-results" role="listbox" aria-label="${esc(t.searchResults)}"></div><p class="pf-command-hint">${esc(t.searchHint)}</p>`;
+    const query=$("#pf-command-query"),list=$("#pf-command-results"),all=commands();let matched=all,selected=0;
+    function choose(index,scroll=false){selected=Math.max(0,Math.min(matched.length-1,index));$$("[role=option]",list).forEach((el,i)=>el.setAttribute("aria-selected",String(i===selected)));if(matched.length){query.setAttribute("aria-activedescendant","pf-result-"+selected);if(scroll)$("#pf-result-"+selected).scrollIntoView({block:"nearest"});}else query.removeAttribute("aria-activedescendant");}
+    function run(index){const command=matched[index];if(!command)return;closeDialog();if(command.url){window.open(command.url,"_blank","noopener,noreferrer");return;}command.run?.();}
+    function search(){const terms=normalize(query.value).split(/\s+/).filter(Boolean);matched=all.filter(c=>terms.every(term=>normalize(c.title+" "+c.words).includes(term)));list.innerHTML=matched.length?matched.map((c,i)=>`<button type="button" class="pf-command-option" role="option" id="pf-result-${i}" aria-selected="${i===0}" tabindex="-1" data-result="${i}"><span>${esc(c.title)}<small>${esc(c.category)}</small></span><span aria-hidden="true">↵</span></button>`).join(""):`<p class="pf-no-results" role="status">${esc(t.noResults)}</p>`;choose(0);}
+    query.addEventListener("input",search);query.addEventListener("keydown",event=>{if(event.key==="ArrowDown"||event.key==="ArrowUp"){event.preventDefault();choose((selected+(event.key==="ArrowDown"?1:-1)+matched.length)%Math.max(matched.length,1),true);}if(event.key==="Enter"){event.preventDefault();run(selected);}});list.addEventListener("click",event=>{const b=event.target.closest("[data-result]");if(b)run(Number(b.dataset.result));});search();
   }
-
-  function renderCaseStudies(lang) {
-    const stack = document.getElementById("pf-cases-stack");
-    const store = window.PORTFOLIO_I18N;
-    if (!stack || !store || !Array.isArray(store.projects)) return;
-
-    const ui = store[lang] || store.en;
-    const isAr = lang === "ar";
-
-    const domainLabelsAr = {
-      "HR Analytics": "تحليل الموارد البشرية",
-      "Retail Operations": "عمليات التجزئة والمبيعات",
-      "Logistics & Supply Chain": "اللوجستيات وسلاسل الإمداد"
-    };
-
-    stack.innerHTML = store.projects
-      .map((proj, pIdx) => {
-        const pData = proj[lang] || proj.en;
-        const selectedDashIdx = activeDashTabs[proj.id] || 0;
-        const activeDash = proj.dashboards[selectedDashIdx] || proj.dashboards[0];
-        const fileName = getFileNameFromUrl(activeDash.imgUrl);
-        const domainText = isAr ? domainLabelsAr[proj.domain] || proj.domain : proj.domain;
-
-        const tabsHtml = proj.dashboards
-          .map(
-            (dash, dIdx) => `
-            <button type="button"
-                    class="pf-dash-tab ${dIdx === selectedDashIdx ? "is-active" : ""}"
-                    role="tab"
-                    aria-selected="${dIdx === selectedDashIdx}"
-                    data-proj-id="${escapeHtml(proj.id)}"
-                    data-dash-idx="${dIdx}">
-              ${escapeHtml(dash.label)}
-            </button>
-          `
-          )
-          .join("");
-
-        const kpisHtml = pData.kpis
-          .map(
-            (k) => `
-            <div class="pf-kpi-box">
-              <strong>${escapeHtml(k.val)}</strong>
-              <span>${escapeHtml(k.lbl)}</span>
-            </div>
-          `
-          )
-          .join("");
-
-        const insightsHtml = pData.insights
-          .map((ins) => `<li>${escapeHtml(ins)}</li>`)
-          .join("");
-
-        const tagsHtml = proj.tags
-          .map((t) => `<span class="ds-chip">${escapeHtml(t)}</span>`)
-          .join("");
-
-        return `
-          <article class="pf-case-card" id="case-${escapeHtml(proj.id)}" aria-labelledby="title-${escapeHtml(proj.id)}">
-            <div>
-              <div class="pf-case-chips">
-                <span class="ds-chip ds-chip-accent">${escapeHtml(domainText)}</span>
-                ${tagsHtml}
-                <span class="ds-chip">${escapeHtml(ui.sourceLabel)}</span>
-              </div>
-
-              <h3 class="pf-case-title" id="title-${escapeHtml(proj.id)}">${escapeHtml(pData.title)}</h3>
-              <p class="pf-case-summary">${escapeHtml(pData.summary)}</p>
-
-              <div class="pf-case-kpis">${kpisHtml}</div>
-
-              <ul class="pf-insights-list">${insightsHtml}</ul>
-
-              <div class="pf-rec-box">
-                <strong>${escapeHtml(ui.recLabel)}</strong>
-                <span>${escapeHtml(pData.recommendation)}</span>
-              </div>
-
-              <div class="pf-case-actions">
-                <a href="${escapeHtml(proj.caseStudyUrl)}" class="ds-btn ds-btn-primary">
-                  ${escapeHtml(ui.caseStudyBtnText)}
-                </a>
-                <a href="${escapeHtml(proj.repoUrl)}" target="_blank" rel="noopener noreferrer" class="ds-btn ds-btn-secondary">
-                  ${escapeHtml(ui.repoBtnText)}
-                </a>
-              </div>
-            </div>
-
-            <div class="pf-device-frame">
-              <div class="pf-device-bar">
-                <div class="pf-device-dots" aria-hidden="true">
-                  <span></span><span></span><span></span>
-                </div>
-                <div class="pf-dash-tabs" role="tablist" aria-label="${isAr ? "اختيار لوحة التحكم" : "Dashboard switcher"}">
-                  ${tabsHtml}
-                </div>
-              </div>
-
-              <button type="button"
-                      class="pf-dash-trigger"
-                      data-lightbox-proj="${pIdx}"
-                      aria-label="${isAr ? "تكبير لوحة التحكم: " : "Expand dashboard: "}${escapeHtml(pData.title)}">
-                <img id="pf-img-${escapeHtml(proj.id)}"
-                     src="${escapeHtml(activeDash.imgUrl)}"
-                     data-asset-name="${escapeHtml(fileName)}"
-                     alt="${escapeHtml(pData.title)} — ${escapeHtml(activeDash.label)}"
-                     width="1280"
-                     height="720"
-                     loading="lazy">
-                <span class="pf-zoom-hint" aria-hidden="true">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
-                  </svg>
-                  <span>${isAr ? "تكبير" : "Expand"}</span>
-                </span>
-              </button>
-            </div>
-          </article>
-        `;
-      })
-      .join("");
-
-    // Bind image fallbacks
-    store.projects.forEach((proj) => {
-      const selectedDashIdx = activeDashTabs[proj.id] || 0;
-      const activeDash = proj.dashboards[selectedDashIdx] || proj.dashboards[0];
-      const imgEl = document.getElementById(`pf-img-${proj.id}`);
-      attachDashboardImgFallback(imgEl, activeDash.backupUrl);
-    });
-
-    // Bind dashboard tab switching
-    stack.querySelectorAll(".pf-dash-tab").forEach((tabBtn) => {
-      tabBtn.addEventListener("click", () => {
-        const projId = tabBtn.getAttribute("data-proj-id");
-        const dashIdx = Number(tabBtn.getAttribute("data-dash-idx") || 0);
-        const proj = store.projects.find((p) => p.id === projId);
-        if (!proj || !proj.dashboards[dashIdx]) return;
-
-        activeDashTabs[projId] = dashIdx;
-        const targetDash = proj.dashboards[dashIdx];
-        const fileName = getFileNameFromUrl(targetDash.imgUrl);
-
-        const tabBar = tabBtn.parentElement;
-        if (tabBar) {
-          tabBar.querySelectorAll(".pf-dash-tab").forEach((b) => {
-            const active = b === tabBtn;
-            b.classList.toggle("is-active", active);
-            b.setAttribute("aria-selected", String(active));
-          });
-        }
-
-        const frame = tabBtn.closest(".pf-device-frame");
-        const triggerBtn = frame ? frame.querySelector(".pf-dash-trigger") : null;
-        if (!triggerBtn) return;
-
-        const pData = proj[currentLang] || proj.en;
-        triggerBtn.disabled = false;
-        triggerBtn.style.cursor = "zoom-in";
-        triggerBtn.innerHTML = `
-          <img id="pf-img-${escapeHtml(proj.id)}"
-               src="${escapeHtml(targetDash.imgUrl)}"
-               data-asset-name="${escapeHtml(fileName)}"
-               alt="${escapeHtml(pData.title)} — ${escapeHtml(targetDash.label)}"
-               width="1280"
-               height="720"
-               loading="lazy">
-          <span class="pf-zoom-hint" aria-hidden="true">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
-            </svg>
-            <span>${currentLang === "ar" ? "تكبير" : "Expand"}</span>
-          </span>
-        `;
-        const newImg = document.getElementById(`pf-img-${proj.id}`);
-        attachDashboardImgFallback(newImg, targetDash.backupUrl);
-      });
-    });
-
-    // Bind lightbox triggers
-    stack.querySelectorAll(".pf-dash-trigger").forEach((triggerBtn) => {
-      triggerBtn.addEventListener("click", () => {
-        const pIdx = Number(triggerBtn.getAttribute("data-lightbox-proj") || 0);
-        openLightbox(pIdx, triggerBtn);
-      });
-    });
+  async function copyEmail(){try{if(!navigator.clipboard?.writeText)throw new Error("Clipboard unavailable");await navigator.clipboard.writeText(cfg.EMAIL);notify(text().copied);}catch(_){openDialog("copy",document.activeElement);}}
+  function notify(message){const notice=$("#pf-notice");if(!notice)return;clearTimeout(noticeTimer);notice.textContent=message;notice.classList.add("is-visible");noticeTimer=setTimeout(()=>notice.classList.remove("is-visible"),3200);}
+  function resetMotion(){for(const [el]of moving){el.style.setProperty("--mag-x","0px");el.style.setProperty("--mag-y","0px");el.style.removeProperty("transform");}moving.clear();activeMotion=null;}
+  function animate(){
+    frame=0;if(document.hidden)return;let unsettled=false;
+    for(const [el,s]of moving){if(!el.isConnected){moving.delete(el);continue;}s.x+=(s.tx-s.x)*.18;s.y+=(s.ty-s.y)*.18;if(Math.abs(s.tx-s.x)<.025)s.x=s.tx;if(Math.abs(s.ty-s.y)<.025)s.y=s.ty;
+      if(s.tilt)el.style.transform=`perspective(1100px) translate(${(s.x*4).toFixed(2)}px,${(s.y*4).toFixed(2)}px) rotateX(${(-s.y*4).toFixed(2)}deg) rotateY(${(s.x*4).toFixed(2)}deg)`;else{el.style.setProperty("--mag-x",s.x.toFixed(2)+"px");el.style.setProperty("--mag-y",s.y.toFixed(2)+"px");}if(s.x!==s.tx||s.y!==s.ty)unsettled=true;else if(s.tx===0&&s.ty===0){if(s.tilt)el.style.removeProperty("transform");moving.delete(el);}
+    }
+    shownProgress+=(targetProgress-shownProgress)*.22;if(Math.abs(targetProgress-shownProgress)<.0003)shownProgress=targetProgress;else unsettled=true;root.style.setProperty("--scroll-progress",shownProgress.toFixed(5));if(unsettled)frame=requestAnimationFrame(animate);
   }
-
-  /* --------------------------------------------------------------------------
-     8. SKILLS GRID RENDERER (SVG ICONS ONLY, NO PERCENTAGES OR STARS)
-     -------------------------------------------------------------------------- */
-  function renderSkills(lang) {
-    const grid = document.getElementById("pf-skills-grid");
-    const store = window.PORTFOLIO_I18N;
-    if (!grid || !store) return;
-
-    const ui = store[lang] || store.en;
-    const icons = [
-      // Database / SQL
-      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"></path><path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"></path></svg>',
-      // Power BI / Bar Chart
-      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="13" width="4" height="7" rx="1"></rect><rect x="10" y="9" width="4" height="11" rx="1"></rect><rect x="16" y="4" width="4" height="16" rx="1"></rect></svg>',
-      // Excel / Table Grid
-      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 10h18M9 4v16"></path></svg>',
-      // Python / Code Workflow
-      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>'
-    ];
-
-    grid.innerHTML = ui.skills
-      .map(
-        (group, idx) => `
-        <article class="pf-skill-card">
-          <div class="pf-skill-head">
-            ${icons[idx % icons.length]}
-            <h3 class="pf-skill-title">${escapeHtml(group.category)}</h3>
-          </div>
-          <ul class="pf-skill-list">
-            ${group.items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
-          </ul>
-        </article>
-      `
-      )
-      .join("");
+  function requestFrame(){if(!frame&&!document.hidden)frame=requestAnimationFrame(animate);}
+  function releaseMotion(){if(activeMotion&&moving.has(activeMotion)){const s=moving.get(activeMotion);s.tx=0;s.ty=0;requestFrame();}activeMotion=null;}
+  function scheduleProgress(){
+    targetProgress=Math.max(0,Math.min(1,scrollY/Math.max(1,root.scrollHeight-innerHeight)));let current="";const threshold=parseFloat(getComputedStyle(root).getPropertyValue("--header-h"))*(parseFloat(getComputedStyle(root).fontSize)||16)+110;
+    for(const id of ["projects","skills","about","contact"]){const s=$("#"+id);if(s&&s.getBoundingClientRect().top<=threshold)current=id;}
+    if(isHome&&targetProgress>.995)current="contact";
+    $$(".pf-page-index>a").forEach(a=>{if(a.hash==="#"+current)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current");});requestFrame();
   }
-
-  /* --------------------------------------------------------------------------
-     9. ACCESSIBLE KEYBOARD LIGHTBOX (ESC CLOSES & RESTORES FOCUS)
-     -------------------------------------------------------------------------- */
-  let lastLightboxTrigger = null;
-
-  function openLightbox(projIdx, triggerBtn) {
-    const store = window.PORTFOLIO_I18N;
-    const lightbox = document.getElementById("pf-lightbox");
-    const lbImg = document.getElementById("pf-lightbox-img");
-    const lbTitle = document.getElementById("pf-lightbox-title");
-    const lbClose = document.getElementById("pf-lightbox-close");
-
-    if (!store || !lightbox || !lbImg || !lbClose) return;
-
-    const proj = store.projects[projIdx];
-    if (!proj) return;
-
-    const imgEl = document.getElementById(`pf-img-${proj.id}`);
-    if (!imgEl) return;
-
-    const pData = proj[currentLang] || proj.en;
-    lastLightboxTrigger = triggerBtn || document.activeElement;
-
-    lbImg.src = imgEl.currentSrc || imgEl.src;
-    lbImg.alt = imgEl.alt || pData.title;
-    if (lbTitle) lbTitle.textContent = pData.title;
-
-    lightbox.classList.add("is-open");
-    lightbox.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-    lbClose.focus();
+  function observeHeadings(){headingObserver?.disconnect();const headings=$$(".pf-section-title");headings.forEach(h=>h.classList.add("pf-neon"));if(!("IntersectionObserver"in window)){headings.forEach(h=>h.classList.add("is-inview"));return;}headingObserver=new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle("is-inview",e.isIntersecting)));headings.forEach(h=>headingObserver.observe(h));}
+  function setupEffects(){
+    root.classList.toggle("pf-static",saving||motion.matches);
+    document.addEventListener("pointermove",event=>{
+      if(motion.matches||saving||!fine.matches||event.pointerType==="touch")return;const target=event.target.closest(".pf-btn,.pf-icon,.pf-round,.pf-filter,.pf-summary-link,.pf-top-link")||event.target.closest('.pf-project[data-kind="tools"] .pf-project-visual');if(target!==activeMotion)releaseMotion();if(!target)return;activeMotion=target;
+      const r=target.getBoundingClientRect(),nx=Math.max(-1,Math.min(1,(event.clientX-r.left)/r.width*2-1)),ny=Math.max(-1,Math.min(1,(event.clientY-r.top)/r.height*2-1)),tilt=target.classList.contains("pf-project-visual"),limit=target.classList.contains("pf-icon")?2:9;
+      const s=moving.get(target)||{x:0,y:0,tx:0,ty:0,tilt};s.tx=tilt?nx:nx*limit;s.ty=tilt?ny:ny*limit;moving.set(target,s);target.style.setProperty("--sweep-x",((nx+1)*50).toFixed(1)+"%");target.style.setProperty("--sweep-y",((ny+1)*50).toFixed(1)+"%");requestFrame();
+    },{passive:true});
+    document.addEventListener("pointerout",e=>{if(!e.relatedTarget)releaseMotion();},{passive:true});window.addEventListener("blur",releaseMotion);window.addEventListener("scroll",()=>{releaseMotion();scheduleProgress();},{passive:true});window.addEventListener("resize",scheduleProgress,{passive:true});
+    motion.addEventListener("change",()=>{root.classList.toggle("pf-static",saving||motion.matches);resetMotion();});fine.addEventListener("change",resetMotion);
+    document.addEventListener("visibilitychange",()=>{root.classList.toggle("pf-paused",document.hidden);if(document.hidden){cancelAnimationFrame(frame);frame=0;resetMotion();}else scheduleProgress();});if("ResizeObserver"in window)new ResizeObserver(scheduleProgress).observe(document.body);
   }
-
-  function closeLightbox() {
-    const lightbox = document.getElementById("pf-lightbox");
-    const lbImg = document.getElementById("pf-lightbox-img");
-    if (!lightbox || !lightbox.classList.contains("is-open")) return;
-
-    lightbox.classList.remove("is-open");
-    lightbox.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
-    if (lbImg) lbImg.removeAttribute("src");
-
-    if (lastLightboxTrigger && typeof lastLightboxTrigger.focus === "function") {
-      lastLightboxTrigger.focus();
-    }
-  }
-
-  function setupLightbox() {
-    const lightbox = document.getElementById("pf-lightbox");
-    const lbClose = document.getElementById("pf-lightbox-close");
-    if (!lightbox || !lbClose) return;
-
-    lbClose.addEventListener("click", closeLightbox);
-
-    lightbox.addEventListener("click", (e) => {
-      if (e.target === lightbox) {
-        closeLightbox();
-      }
+  function bind(){
+    document.addEventListener("click",event=>{
+      const b=event.target.closest("a,button");if(!b)return;
+      if(b.matches("[data-pf-theme-toggle]"))setTheme(root.dataset.theme==="dark"?"light":"dark");if(b.matches("[data-pf-lang-toggle]"))changeLanguage(b);if(b.matches("[data-command]"))openDialog("commands",b);if(b.matches("[data-overview]"))openDialog("overview",b);if(b.matches("[data-close-dialog]"))closeDialog();if(b.matches("[data-close-lightbox]"))$("#pf-lightbox")?.close();if(b.matches("[data-copy-email]"))copyEmail();
+      if(b.matches("[data-filter]"))applyFilter(b.dataset.filter);if(b.matches("[data-preview]"))setPreview(Number(b.dataset.preview));if(b.matches("[data-skill]")){skill=Number(b.dataset.skill);renderSkill();}if(b.matches("[data-dash-project]"))selectDashboard(b.dataset.dashProject,Number(b.dataset.dashIndex));if(b.matches("[data-lightbox]"))openLightbox(b.dataset.lightbox);
+      if(b.matches("[data-project-jump]")){event.preventDefault();jumpProject(b.dataset.projectJump,b.hasAttribute("data-open-details"));}if(b.matches("[data-dialog-jump]")){closeDialog();if(isHome)location.hash=b.dataset.dialogJump;}if(b.matches("[data-print]")){closeDialog();if(!isHome){location.href="./";return;}window.print();}
     });
-
-    document.addEventListener("keydown", (e) => {
-      if (!lightbox.classList.contains("is-open")) return;
-      if (e.key === "Escape") {
-        e.preventDefault();
-        closeLightbox();
-      } else if (e.key === "Tab") {
-        e.preventDefault();
-        lbClose.focus();
-      }
+    document.addEventListener("keydown",event=>{
+      const editing=event.target.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName);
+      if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="k"){event.preventDefault();if($("#pf-lightbox")?.open)return;if($("#pf-dialog")?.open&&dialogMode==="commands")closeDialog();else openDialog("commands",document.activeElement);}
+      if(event.key==="/"&&!editing&&!event.ctrlKey&&!event.metaKey&&!$("dialog[open]")){event.preventDefault();openDialog("commands",document.activeElement);}if(event.ctrlKey&&event.shiftKey&&event.key.toLowerCase()==="o"){event.preventDefault();generateOgCoverImage();}
+      const b=event.target.closest("[data-skill],[data-dash-project],[data-preview]");if(!b||!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Home","End"].includes(event.key))return;event.preventDefault();
+      const selector=b.matches("[data-skill]")?"[data-skill]":b.matches("[data-preview]")?"[data-preview]":"[data-dash-project]",items=$$(selector,b.parentElement),i=items.indexOf(b),direction=event.key==="ArrowDown"?1:event.key==="ArrowUp"?-1:event.key==="ArrowRight"?(lang==="ar"?-1:1):(lang==="ar"?1:-1),next=event.key==="Home"?0:event.key==="End"?items.length-1:(i+direction+items.length)%items.length;items[next].focus();items[next].click();
     });
+    const dialog=$("#pf-dialog"),lightbox=$("#pf-lightbox");
+    [dialog,lightbox].filter(Boolean).forEach(d=>{
+      d.addEventListener("click",event=>{if(event.target!==d)return;const r=d.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)d.close();});
+      // Native closing restores focus synchronously; do not override a subsequent command's focus.
+      d.addEventListener("close",()=>{if(!$("dialog[open]"))document.body.style.overflow="";if(d===lightbox)$("#pf-lightbox-img").removeAttribute("src");});
+    });
+    // Print every skill group, not just the selected on-screen tab.
+    window.addEventListener("beforeprint",()=>{const block=$(".pf-print-skills"),panel=$("#pf-skill-panel");if(block)block.style.display="grid";if(panel)panel.hidden=true;});
+    window.addEventListener("afterprint",()=>{const block=$(".pf-print-skills"),panel=$("#pf-skill-panel");if(block)block.style.display="none";if(panel)panel.hidden=false;});
   }
-
-  /* --------------------------------------------------------------------------
-     10. BILINGUAL RENDERING & CIRCULAR WIPE TRANSITION
-     -------------------------------------------------------------------------- */
-  function hydrateLinksFromConfig() {
-    document.querySelectorAll("[data-cfg-href]").forEach((el) => {
-      const key = el.getAttribute("data-cfg-href");
-      if (key && CFG[key]) {
-        el.setAttribute("href", CFG[key]);
-      }
-    });
+  function generateOgCoverImage(){
+    const canvas=document.createElement("canvas");canvas.width=1200;canvas.height=630;const ctx=canvas.getContext("2d");if(!ctx)return;
+    ctx.fillStyle="#1a1116";ctx.fillRect(0,0,1200,630);ctx.strokeStyle="#51333f";ctx.lineWidth=1;ctx.strokeRect(42,42,1116,546);ctx.beginPath();ctx.moveTo(750,42);ctx.lineTo(750,588);ctx.stroke();ctx.fillStyle="#cdb5bf";ctx.font="500 14px 'Instrument Sans', sans-serif";ctx.fillText("DATA ANALYST · BUILDER",80,96);ctx.fillText("SELECTED WORK / 2026",820,96);
+    ctx.fillStyle="#f8edf1";ctx.font="400 130px 'Newsreader', Georgia, serif";ctx.fillText("Esam",75,250);ctx.fillStyle="#e9a3b4";ctx.font="italic 400 130px 'Newsreader', Georgia, serif";ctx.fillText("Haraz.",175,370);ctx.fillStyle="#f8edf1";ctx.font="400 32px 'Newsreader', Georgia, serif";ctx.fillText("Clearer data.",80,448);ctx.fillText("Less repetitive work.",80,490);ctx.fillStyle="#cdb5bf";ctx.font="400 14px 'Instrument Sans', sans-serif";ctx.fillText("esam-haraz.github.io/portfolio/",80,550);
+    ["SQL & PostgreSQL","Power BI & DAX","Microsoft Excel","Windows automation"].forEach((label,i)=>{const y=225+i*67;ctx.fillStyle="#e9a3b4";ctx.font="italic 22px 'Newsreader', Georgia, serif";ctx.fillText(String(i+1).padStart(2,"0"),800,y);ctx.fillStyle="#f8edf1";ctx.font="400 20px 'Instrument Sans', sans-serif";ctx.fillText(label,845,y);});canvas.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="og-cover.png";a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);},"image/png");
   }
-
-  function applyLanguage(lang, persist) {
-    const store = window.PORTFOLIO_I18N;
-    if (!store) return;
-
-    currentLang = lang === "ar" ? "ar" : "en";
-    const ui = store[currentLang] || store.en;
-    const dir = ui.dir || (currentLang === "ar" ? "rtl" : "ltr");
-
-    document.documentElement.lang = currentLang;
-    document.documentElement.dir = dir;
-    if (document.body) {
-      document.body.dir = dir;
-    }
-
-    if (persist) {
-      try {
-        localStorage.setItem(STORAGE_LANG_KEY, currentLang);
-      } catch (_) {}
-    }
-
-    // Update static text nodes bound via data-pf-text / data-pf-html
-    document.querySelectorAll("[data-pf-text]").forEach((el) => {
-      const path = el.getAttribute("data-pf-text");
-      if (!path) return;
-      const parts = path.split(".");
-      let val = ui;
-      for (let i = 0; i < parts.length; i++) {
-        val = val && val[parts[i]];
-      }
-      if (typeof val === "string") {
-        el.textContent = stripLeadingSymbols(val);
-      }
-    });
-
-    document.querySelectorAll("[data-pf-html]").forEach((el) => {
-      const key = el.getAttribute("data-pf-html");
-      if (key && typeof ui[key] === "string") {
-        el.innerHTML = ui[key];
-      }
-    });
-
-    // Update site navigation labels in desktop mini-graph & mobile drawer
-    const siteLabels = {
-      hub: currentLang === "ar" ? "المركز الرئيسي" : "Services Hub",
-      "desktop-tools": currentLang === "ar" ? "أدوات سطح المكتب" : "Desktop Tools",
-      data: currentLang === "ar" ? "تحليل البيانات" : "Data Analysis",
-      portfolio: currentLang === "ar" ? "معرض الأعمال" : "Portfolio"
-    };
-
-    document.querySelectorAll("[data-site-label]").forEach((el) => {
-      const id = el.getAttribute("data-site-label");
-      if (id && siteLabels[id]) {
-        el.textContent = siteLabels[id];
-      }
-    });
-
-    // Update language switcher buttons
-    document.querySelectorAll("[data-pf-lang-toggle]").forEach((btn) => {
-      btn.textContent = currentLang === "ar" ? "EN" : "عربي";
-      btn.setAttribute(
-        "aria-label",
-        currentLang === "ar"
-          ? "Switch language to English"
-          : "التبديل إلى اللغة العربية"
-      );
-    });
-
-    renderHeroBars(currentLang);
-    renderCaseStudies(currentLang);
-    renderSkills(currentLang);
-    applyTheme(currentTheme, false);
-    hydrateLinksFromConfig();
-
-    // Ensure hero bars animate/appear cleanly after language render
-    const barsEl = document.getElementById("pf-hero-bars");
-    if (barsEl) {
-      window.requestAnimationFrame(() => barsEl.classList.add("is-visible"));
-    }
-  }
-
-  function triggerLanguageWipe(triggerEl) {
-    if (isWiping) return;
-    const nextLang = currentLang === "ar" ? "en" : "ar";
-
-    const curtain = document.getElementById("ds-curtain");
-    const outer = document.getElementById("ds-curtain-outer");
-    const inner = document.getElementById("ds-curtain-inner");
-    const labelEl = document.getElementById("ds-curtain-label");
-    const subEl = document.getElementById("ds-curtain-sub");
-
-    if (
-      REDUCED_MOTION ||
-      !curtain ||
-      !outer ||
-      !inner ||
-      typeof outer.animate !== "function"
-    ) {
-      applyLanguage(nextLang, true);
-      return;
-    }
-
-    isWiping = true;
-
-    const rect = (triggerEl || document.body).getBoundingClientRect();
-    const startX = Math.round(
-      ((rect.left + rect.width / 2) / Math.max(window.innerWidth, 1)) * 100
-    );
-    const startY = Math.round(
-      ((rect.top + rect.height / 2) / Math.max(window.innerHeight, 1)) * 100
-    );
-    const endX = 100 - startX;
-    const endY = 100;
-
-    if (labelEl) {
-      labelEl.textContent = nextLang === "ar" ? "عصام حراز" : "ESAM HARAZ";
-    }
-    if (subEl) {
-      subEl.textContent =
-        nextLang === "ar" ? "التحويل إلى العربية" : "SWITCHING TO ENGLISH";
-    }
-
-    const dur = 420;
-    const easing = "cubic-bezier(0.76, 0, 0.24, 1)";
-
-    const expandOuter = outer.animate(
-      [
-        { clipPath: `circle(0% at ${startX}% ${startY}%)` },
-        { clipPath: `circle(155% at ${startX}% ${startY}%)` }
-      ],
-      { duration: dur, easing, fill: "forwards" }
-    );
-
-    const expandInner = inner.animate(
-      [
-        { clipPath: `circle(0% at ${startX}% ${startY}%)` },
-        { clipPath: `circle(155% at ${startX}% ${startY}%)` }
-      ],
-      { duration: dur, delay: 55, easing, fill: "forwards" }
-    );
-
-    expandInner.onfinish = () => {
-      applyLanguage(nextLang, true);
-
-      const collapseInner = inner.animate(
-        [
-          { clipPath: `circle(155% at ${endX}% ${endY}%)` },
-          { clipPath: `circle(0% at ${endX}% ${endY}%)` }
-        ],
-        { duration: dur, delay: 60, easing, fill: "forwards" }
-      );
-
-      const collapseOuter = outer.animate(
-        [
-          { clipPath: `circle(155% at ${endX}% ${endY}%)` },
-          { clipPath: `circle(0% at ${endX}% ${endY}%)` }
-        ],
-        { duration: dur, delay: 115, easing, fill: "forwards" }
-      );
-
-      collapseOuter.onfinish = () => {
-        expandOuter.cancel();
-        expandInner.cancel();
-        collapseInner.cancel();
-        collapseOuter.cancel();
-        outer.style.clipPath = `circle(0% at ${startX}% ${startY}%)`;
-        inner.style.clipPath = `circle(0% at ${startX}% ${startY}%)`;
-        isWiping = false;
-      };
-    };
-  }
-
-  function initLanguage() {
-    let saved = null;
-    try {
-      saved = localStorage.getItem(STORAGE_LANG_KEY);
-    } catch (_) {}
-
-    if (saved === "ar" || saved === "en") {
-      currentLang = saved;
-    } else {
-      const docLang = (document.documentElement.lang || "en").toLowerCase();
-      currentLang = docLang.startsWith("ar") ? "ar" : "en";
-    }
-
-    applyLanguage(currentLang, false);
-  }
-
-  /* --------------------------------------------------------------------------
-     11. BUILT-IN 1200x630 OG-COVER.PNG GENERATOR (Ctrl+Shift+O or ?generate-og=1)
-     -------------------------------------------------------------------------- */
-  function generateOgCoverImage() {
-    const canvas = document.createElement("canvas");
-    canvas.width = 1200;
-    canvas.height = 630;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    const COLORS = {
-      bg: "#0A0A10",
-      surface: "#12121A",
-      accent: "#BE9CF2",
-      accentDim: "rgba(190, 156, 242, 0.14)",
-      border: "#67648A",
-      rule: "#1E1E2A",
-      ink: "#ECEBF4",
-      muted: "#A19FB5"
-    };
-
-    function roundRect(x, y, w, h, r) {
-      ctx.beginPath();
-      ctx.roundRect(x, y, w, h, r);
-    }
-
-    // 1. Background & Subtle Grid
-    ctx.fillStyle = COLORS.bg;
-    ctx.fillRect(0, 0, 1200, 630);
-
-    ctx.strokeStyle = COLORS.rule;
-    ctx.lineWidth = 1;
-    for (let x = 0; x <= 1200; x += 48) {
-      ctx.beginPath();
-      ctx.moveTo(x, 0);
-      ctx.lineTo(x, 630);
-      ctx.stroke();
-    }
-    for (let y = 0; y <= 630; y += 48) {
-      ctx.beginPath();
-      ctx.moveTo(0, y);
-      ctx.lineTo(1200, y);
-      ctx.stroke();
-    }
-
-    // 2. Outer Card Frame
-    ctx.strokeStyle = COLORS.border;
-    ctx.lineWidth = 2;
-    roundRect(36, 36, 1128, 558, 18);
-    ctx.stroke();
-
-    // 3. Role Pill
-    ctx.fillStyle = COLORS.accentDim;
-    ctx.strokeStyle = COLORS.accent;
-    ctx.lineWidth = 1.5;
-    roundRect(84, 84, 210, 38, 8);
-    ctx.fill();
-    ctx.stroke();
-
-    ctx.fillStyle = COLORS.accent;
-    ctx.font = "600 16px 'DM Mono', monospace";
-    ctx.fillText("DATA ANALYST", 114, 108);
-
-    // 4. Name & Stack Subtitle
-    ctx.fillStyle = COLORS.ink;
-    ctx.font = "800 66px 'Bricolage Grotesque', sans-serif";
-    ctx.fillText("Esam Haraz", 84, 206);
-
-    ctx.fillStyle = COLORS.muted;
-    ctx.font = "500 26px 'Instrument Sans', sans-serif";
-    ctx.fillText("SQL (PostgreSQL)  •  Power BI (DAX)  •  Microsoft Excel  •  Python", 84, 256);
-
-    // 5. Three Verified Metric Cards
-    const cards = [
-      { val: "3x Attrition", lbl: "31% vs 10% Overtime Turnover (HR)" },
-      { val: "$817.86K", lbl: "2015 Retail Revenue (21,350 Orders)" },
-      { val: "41.45% Delay", lbl: "Stormy vs 16.02% Cold (25K Shipments)" }
-    ];
-
-    cards.forEach((c, i) => {
-      const x = 84 + i * 354;
-      const y = 324;
-      const w = 324;
-      const h = 152;
-
-      ctx.fillStyle = COLORS.surface;
-      ctx.strokeStyle = COLORS.border;
-      ctx.lineWidth = 1.5;
-      roundRect(x, y, w, h, 14);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.fillStyle = COLORS.accent;
-      ctx.font = "700 32px 'DM Mono', monospace";
-      ctx.fillText(c.val, x + 22, y + 58);
-
-      ctx.fillStyle = COLORS.muted;
-      ctx.font = "500 15px 'Instrument Sans', sans-serif";
-      ctx.fillText(c.lbl, x + 22, y + 104);
-    });
-
-    // 6. Footer URL
-    ctx.fillStyle = COLORS.accent;
-    ctx.font = "500 17px 'DM Mono', monospace";
-    ctx.fillText("esam-haraz.github.io/portfolio/", 84, 544);
-
-    canvas.toBlob((blob) => {
-      if (!blob) return;
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.download = "og-cover.png";
-      link.href = url;
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      URL.revokeObjectURL(url);
-    }, "image/png");
-  }
-
-  window.addEventListener("keydown", (e) => {
-    if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "o") {
-      e.preventDefault();
-      generateOgCoverImage();
-    }
-  });
-
-  /* --------------------------------------------------------------------------
-     12. BOOTSTRAP
-     -------------------------------------------------------------------------- */
-  function init() {
-    initTheme();
-    initLanguage();
-    setupHeaderAndDrawer();
-    setupHeadingReveals();
-    setupHeroBarsAnimation();
-    setupLightbox();
-
-    document.querySelectorAll("[data-pf-theme-toggle]").forEach((btn) => {
-      btn.addEventListener("click", toggleTheme);
-    });
-
-    document.querySelectorAll("[data-pf-lang-toggle]").forEach((btn) => {
-      btn.addEventListener("click", () => triggerLanguageWipe(btn));
-    });
-
-    if (window.location.search.includes("generate-og=1")) {
-      window.setTimeout(generateOgCoverImage, 500);
-    }
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
-  } else {
-    init();
-  }
+  bind();applyLanguage(lang,false);setupEffects();if(isHome&&location.hash.startsWith("#case-"))requestAnimationFrame(()=>jumpProject(location.hash.slice(6)));if(new URLSearchParams(location.search).get("generate-og")==="1")document.fonts.ready.then(generateOgCoverImage);
 })();
